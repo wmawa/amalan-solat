@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#073f28">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Amalan Solat">
+
+<title>Amalan Selepas Solat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang, kemas dan berwibawa — seperti buku amalan terbitan rasmi
+   IDEA: kulit buku hijau zamrud bercorak bintang lapan; muka depan ialah menu, isi ialah kertas putih
+   PICTURE: muka depan dengan lambang bintang lapan dan jubin pilihan besar; di dalam, teks Arab besar berbaris
+   COLOUR and TYPE: hijau zamrud #0b5d3b / putih / emas #b8912a; Amiri untuk Arab, Figtree untuk Rumi
+   LAYOUT: muka depan → indeks bahagian → kad bacaan; bar melekat di atas untuk kembali dan tetapan */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8f5,#07140e);--paper:light-dark(#ffffff,#0d2219);--ink:light-dark(#10291e,#e8f2ec);--soft:light-dark(#4f6a5c,#9fbcad);--green:light-dark(#0b5d3b,#2f9e6a);--deep:light-dark(#073f28,#0a2a1c);--mint:light-dark(#e8f3ec,#123326);--gold:light-dark(#b8912a,#d8b65a);--line:light-dark(#d6e6dc,#1d3d2e);--ar:30px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="home">
+
+<style>
+.pat{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.pat::before{content:"";position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.2'%3E%3Crect x='17' y='17' width='22' height='22'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='4'/%3E%3Cpath d='M0 0l11 11M56 0L45 11M0 56l11-11M56 56L45 45'/%3E%3C/g%3E%3C/svg%3E")}
+.pat>*{position:relative}
+.cover{padding:22px max(5vw,18px) 34px;text-align:center}
+.by{margin:0 0 18px;font-size:14px;color:#e8f2ec}.by b{color:var(--gold)}
+.emb{width:132px;height:132px;margin:0 auto 14px;display:block}
+.cover small{display:inline-block;color:var(--gold);font-weight:700;font-size:13px;border:1px solid rgba(216,182,90,.6);border-radius:20px;padding:2px 12px}
+.cover h1{margin:12px 0 0;font-size:clamp(30px,8vw,44px);line-height:1.08;text-wrap:balance;font-weight:800}
+.cover p.s{margin:10px auto 0;max-width:30em;opacity:.88;font-size:15px}
+.rule{height:4px;background:linear-gradient(90deg,var(--green),var(--gold),var(--green))}
+body:not(.home) .cover{display:none}
+</style>
+<header class="pat cover">
+  <p class="by">Disediakan oleh <b>Cikgu Wan_277@HuTeCS</b></p>
+  <svg class="emb" viewBox="0 0 120 120" aria-hidden="true">
+    <g fill="none" stroke="#d8b65a" stroke-width="2"><rect x="25" y="25" width="70" height="70" rx="4"/><rect x="25" y="25" width="70" height="70" rx="4" transform="rotate(45 60 60)"/></g>
+    <circle cx="60" cy="60" r="34" fill="#0b5d3b" stroke="#d8b65a" stroke-width="1.5"/>
+    <text x="60" y="70" text-anchor="middle" font-family="Amiri,serif" font-size="30" fill="#ffffff">ذِكْر</text>
+  </svg>
+  <small>Amalan Sepanjang Hayat</small>
+  <h1>Amalan Selepas Solat Fardhu</h1>
+  <p class="s">Amalan bulanan, panduan solat, wirid, doa dan cara khusyuk dengan tulisan Arab berbaris penuh, bacaan rumi dan maksud. Pilih bahagian untuk mula membaca.</p>
+</header>
+<div class="rule" id="rule"></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(7,63,40,.07)}
+body.home .bar{display:none}
+.nv{display:flex;gap:8px;align-items:center;max-width:820px;margin:0 auto;padding:8px max(3vw,10px)}
+.nv button{min-height:44px;padding:0 13px;border-radius:22px;border:1px solid var(--line);background:var(--paper);font-weight:800;font-size:15px;color:var(--green);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.nv button[aria-current=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.nv .cnt{background:var(--gold);color:#fff;border-radius:10px;font-size:12px;padding:0 7px;line-height:18px}
+.nv .cur{flex:1;text-align:right;font-weight:800;color:var(--ink);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nv .tg{width:44px;padding:0;justify-content:center}
+.ctl{display:none;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px max(3vw,10px);border-top:1px solid var(--line)}
+.ctl.open{display:flex}
+.ctl button,.ctl select{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--mint);cursor:pointer;font:600 14px Figtree,sans-serif;color:var(--ink)}
+.ctl button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+</style>
+<nav class="bar" aria-label="Navigasi">
+  <div class="nv">
+    <button data-go="utama" aria-label="Muka depan"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Utama</button>
+    <button data-go="pilihan" id="bFav"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor"/></svg><span class="cnt" id="cnt">0</span></button>
+    <span class="cur" id="cur"></span>
+    <button class="tg" id="tg" aria-label="Tetapan bacaan" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <div class="ctl" id="ctl">
+    <button id="minus" aria-label="Kecilkan tulisan">A−</button>
+    <button id="plus" aria-label="Besarkan tulisan">A+</button>
+    <button id="tRumi" aria-pressed="true">Rumi</button>
+    <button id="tMaksud" aria-pressed="true">Maksud</button>
+    <select id="font" aria-label="Jenis tulisan Arab">
+      <option value="Amiri">Amiri</option>
+      <option value="Scheherazade New">Scheherazade</option>
+      <option value="Noto Naskh Arabic">Naskh</option>
+    </select>
+  </div>
+</nav>
+
+<style>
+main{max-width:820px;margin:0 auto;padding:16px max(4vw,12px) 40px}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:18px;border-radius:18px;border:1px solid var(--line);border-left:6px solid var(--green);background:var(--paper);cursor:pointer;box-shadow:0 2px 8px rgba(7,63,40,.06);color:var(--ink)}
+.tile:active{transform:scale(.99)}
+.tile .ic{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font:700 22px Amiri,serif;border:2px solid var(--gold)}
+.tile span{flex:1}
+.tile b{display:block;font-size:19px;line-height:1.2}
+.tile small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+.tile i{font-style:normal;color:var(--green);font-size:26px;font-weight:700}
+.tile.fv{border-left-color:var(--gold)}.tile.fv .ic{background:var(--gold);border-color:var(--gold)}
+.tile.soon{border-style:dashed;border-left-style:solid;border-left-color:var(--line);cursor:default;opacity:.75;box-shadow:none}
+.tile.soon .ic{background:var(--mint);color:var(--soft);border-color:var(--line)}
+.hint{color:var(--soft);font-size:14px;text-align:center;margin:18px 0 0}
+.dh{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.no{flex:none;width:52px;height:52px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;background:var(--green);clip-path:polygon(50% 0,64% 14%,85% 15%,86% 36%,100% 50%,86% 64%,85% 85%,64% 86%,50% 100%,36% 86%,15% 85%,14% 64%,0 50%,14% 36%,15% 15%,36% 14%)}
+.dh h2{margin:0;font-size:22px;line-height:1.2}
+.dh p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.go1{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin:0 0 16px}
+.ix{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:16px;margin:0 0 12px;overflow:hidden}
+.ixh{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;cursor:pointer;padding:14px 16px;color:var(--ink)}
+.ixh span{flex:1}.ixh b{display:block;font-size:17px;line-height:1.25}.ixh small{color:var(--soft);font-size:14px}
+.ixh i{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap;color:var(--green)}
+.ix .no{width:44px;height:44px;font-size:16px}
+.ix details{border-top:1px solid var(--line)}
+.ix summary{cursor:pointer;padding:10px 16px;color:var(--green);font-weight:700;font-size:14px;background:var(--mint)}
+.ix ol{list-style:none;margin:0;padding:6px 10px 10px}
+.ix li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.ix li:last-child{border:0}
+.jump{flex:1;text-align:left;border:0;background:none;padding:10px 6px;font:500 15px Figtree,sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.jump b,.chips b{color:var(--gold);margin-right:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 14px;scrollbar-width:none}
+.chips button{flex:none;min-height:38px;border:1px solid var(--line);background:var(--paper);border-radius:19px;padding:0 13px;font:600 14px Figtree,sans-serif;color:var(--green);cursor:pointer}
+</style>
+<main id="list"></main>
+
+<style>
+.card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:16px;margin:0 0 20px;overflow:hidden;scroll-margin-top:76px;box-shadow:0 1px 3px rgba(7,63,40,.05);content-visibility:auto;contain-intrinsic-size:auto 520px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--mint)}
+.head h3{margin:0;font-size:16px;color:var(--green);line-height:1.3}
+.head h3 b{color:var(--gold);margin-right:6px}
+.head h3 small{display:block;color:var(--soft);font-size:12px;font-weight:700}
+.acts{display:flex;gap:6px;flex:none}
+.fav{width:40px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);border-radius:19px;color:var(--gold);cursor:pointer;padding:0}
+.fav[aria-pressed=true]{background:var(--gold);color:#fff;border-color:var(--gold)}
+.fav.sm{width:38px;height:36px}
+.copy{flex:none;min-height:38px;border:1px solid var(--line);background:var(--paper);border-radius:19px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer}
+.nota{display:block;width:max-content;max-width:92%;margin:14px auto 0;background:var(--gold);color:#fff;font-size:13px;font-weight:700;border-radius:14px;padding:4px 12px;text-align:center;line-height:1.4}
+.lbl{display:block;text-align:center;color:var(--green);font-size:13px;font-weight:800;margin:12px 0 -6px}
+.ar{direction:rtl;text-align:center;font-family:var(--arf,Amiri),'Amiri',serif;font-size:var(--ar);line-height:2.3;padding:12px 18px 10px;margin:0;color:var(--ink)}
+.ar .bas{display:block;font-size:.9em;color:var(--green)}
+.alt{border-top:1px dashed var(--line);margin:0 16px}
+.kr{display:flex;justify-content:center;align-items:center;gap:10px;padding:2px 16px 14px}
+.kira{min-width:180px;min-height:56px;border-radius:28px;border:2px solid var(--green);background:var(--paper);color:var(--green);font-weight:800;font-size:18px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.kira b{font-size:24px}
+.kira.done{background:var(--green);color:#fff}
+.rst{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--paper);color:var(--soft);cursor:pointer;font-size:18px}
+.rumi{margin:0 16px 14px;padding:12px 14px;background:var(--mint);border-radius:12px;font-style:italic;color:var(--soft);font-size:16px}
+.mk{margin:0 16px 16px;padding-top:12px;border-top:1px dashed var(--line)}
+.mk b{display:block;font-size:12px;color:var(--green);font-weight:800;margin-bottom:2px}
+.mk p{margin:0}
+body.no-rumi .rumi,body.no-mk .mk{display:none}
+.end{text-align:center;margin:4px 0 24px;color:var(--green);font-weight:800;font-size:18px}
+.src{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin:0 0 24px;font-size:15px}
+.src h4{margin:0 0 6px;color:var(--green);font-size:15px}
+.src ol{margin:0 0 8px;padding-left:20px}
+.src p{margin:0;color:var(--soft)}
+.pn{display:flex;justify-content:space-between;gap:8px;margin:8px 0 24px;flex-wrap:wrap}
+.pn button{flex:1 1 0;min-height:48px;padding:0 12px;border-radius:24px;border:1px solid var(--green);background:var(--paper);color:var(--green);font-weight:800;cursor:pointer}
+.pn button.pri{background:var(--green);color:#fff}
+.empty{text-align:center;background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:24px 18px;color:var(--soft)}
+.empty svg{width:40px;height:40px;color:var(--gold)}
+.empty p{margin:6px 0}
+.empty button{margin-top:10px;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--green);color:#fff;font-weight:800;cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.jh{margin:6px 0 10px;font-size:15px;color:#fff;background:var(--green);display:inline-block;padding:4px 14px;border-radius:14px}
+.jg{margin-bottom:18px}
+.sl{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.sl.fd{border-left-color:var(--green);background:linear-gradient(90deg,var(--mint),var(--paper) 60%)}
+.sr{display:flex;align-items:flex-start;gap:12px}
+.sn{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:14px}
+.fd .sn{background:var(--green);color:#fff}
+.st{flex:1}.st h4{margin:3px 0 0;font-size:17px;line-height:1.3}
+.tf,.ttm{display:inline-block;vertical-align:middle;margin-left:6px;font-size:11px;font-weight:800;border-radius:8px;padding:1px 7px}
+.tf{background:var(--green);color:#fff}.ttm{background:var(--mint);color:var(--soft);border:1px solid var(--line)}
+.ms{margin:2px 0 0;color:var(--soft);font-size:14px;line-height:1.4}
+.rk{flex:none;text-align:center;min-width:64px;max-width:118px;padding:4px 8px;border-radius:12px;background:var(--mint);border:1px solid var(--line)}
+.rk b{display:block;color:var(--green);font-size:18px;line-height:1.2}.rk small{color:var(--soft);font-size:11px}
+.fd .rk{background:var(--green);border-color:var(--green)}.fd .rk b,.fd .rk small{color:#fff}
+.rn{margin:8px 0 0 42px;font-size:14px;color:var(--green);font-weight:700}
+.sv{margin:10px 0 0 42px;padding-top:8px;border-top:1px dashed var(--line)}
+.sv small{display:block;color:var(--soft);font-size:12px;font-weight:700}
+.sv ol,.sv ul{margin:4px 0 0;padding-left:18px}.sv li{margin:2px 0}
+.sv ol{list-style:none;padding:0}.sv ol i{font-style:normal;font-size:12px;font-weight:800;color:var(--gold);margin-right:8px}
+.sno{margin:8px 0 0 42px;font-size:14px;color:var(--gold);font-weight:700}
+.leg{font-size:14px;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.leg b{color:var(--green)}
+@media(max-width:420px){.sv,.rn,.sno{margin-left:0}}
+.hj{display:block;width:100%;text-align:left;border:0;border-radius:16px;background:var(--green);color:#fff;padding:14px 16px;margin:0 0 14px;cursor:pointer}
+.hj small{display:block;opacity:.85;font-size:13px}.hj b{display:block;font-size:22px;line-height:1.25}.hj span{font-size:14px;color:var(--gold);font-weight:700}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px}
+@media(min-width:640px){.mg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mt{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 6px 8px;cursor:pointer;text-align:center;color:var(--ink);min-height:92px}
+.mt small{position:absolute;top:5px;left:8px;font-size:11px;color:var(--soft);font-weight:700}
+.mt .ma{display:block;font:700 20px/1.6 Amiri,serif;color:var(--green)}
+.mt b{display:block;font-size:13px;line-height:1.2}
+.mt.ks{opacity:.7}.mt.now{opacity:1;background:var(--green);border-color:var(--green);color:#fff}.mt.now .ma{color:var(--gold)}.mt.now small{color:#d6eadf}
+.tq{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:16px;padding:14px;margin:0 0 14px;scroll-margin-top:76px}
+.tq.ks{border-left-color:var(--line)}.tq.now{box-shadow:0 0 0 3px var(--gold)}
+.tqh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.tqh .ma{flex:none;min-width:58px;height:58px;padding:0 6px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font:700 19px/1.2 Amiri,serif;color:var(--green);text-align:center}
+.tqh small{color:var(--gold);font-weight:800;font-size:12px}.tqh h3{margin:0;font-size:20px;line-height:1.2}.tqh p{margin:2px 0 0;color:var(--soft);font-size:13px;line-height:1.35}
+.ab,.am{list-style:none;margin:0;padding:0}
+.ab li,.am li{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);line-height:1.45}
+.ab li b{flex:none;color:var(--gold);width:28px}
+.am li{flex-direction:column;gap:0}.am li b{color:var(--green);font-size:14px}
+.am li:not(:has(b))::before{content:"";display:none}
+.ksn{margin:0;color:var(--soft);font-size:15px}.ksn button{border:0;background:none;color:var(--green);font-weight:800;cursor:pointer;padding:6px 0}
+.tnote{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--mint);color:var(--ink);font-size:14px;border-left:3px solid var(--gold)}
+.tq .card{margin:14px 0 0}
+.kh{list-style:none;margin:0;padding:0}
+.kh li{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.kn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:15px}
+.kh li[hidden]{display:none}
+.kh p{margin:4px 0 0;line-height:1.5}
+.kt{display:inline-block;font-size:11px;font-weight:800;border-radius:8px;padding:1px 8px}
+.kt.pr{background:var(--mint);color:var(--green)}.kt.ht{background:var(--gold);color:#fff}.kt.gk{background:var(--green);color:#fff}
+.rt{display:flex;align-items:center;gap:14px;background:var(--deep);color:#fff;border-radius:18px;padding:14px 16px;margin:0 0 12px}
+.rt .ma{font:700 30px/1.3 Amiri,serif;color:var(--gold)}.rt b{display:block;font-size:22px;letter-spacing:.02em}.rt small{opacity:.85;font-size:14px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.tri button{border:0;border-radius:14px;padding:12px 6px;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.tri b{display:block;font-size:12px;opacity:.85}
+.tri .aq,.tn.aq.d0>summary{background:#0b5d3b}.tri .sy,.tn.sy.d0>summary{background:#1f6f8b}.tri .ak,.tn.ak.d0>summary{background:#9a6b12}
+.tb{display:flex;gap:8px;justify-content:flex-end;margin:0 0 10px}
+.tb button{min-height:38px;border:1px solid var(--line);background:var(--paper);border-radius:19px;padding:0 14px;font:600 14px Figtree,sans-serif;color:var(--green);cursor:pointer}
+.tn{margin:0 0 8px}
+.tn>summary,.tn.lf{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);cursor:pointer;list-style:none;scroll-margin-top:76px}
+.tn>summary::-webkit-details-marker{display:none}
+.tn.lf{cursor:default;background:var(--mint);border-color:transparent}
+.tn.d0>summary{color:#fff;border:0;padding:14px}
+.tn.d0>summary small{color:#e6f1ea}
+.tn span{flex:1}.tn strong{display:block;font-size:16px;line-height:1.3}.tn.d0>summary strong{font-size:20px}
+.tn small{display:block;color:var(--soft);font-size:13px;font-style:italic;line-height:1.35}
+.pn1{flex:none;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;background:var(--mint);color:var(--green);font-size:12px;padding:0 6px}
+.tn.d0>summary .pn1{background:rgba(255,255,255,.2);color:#fff}
+.tn.lf .pn1{background:var(--paper)}
+.cnt2{flex:none;font-style:normal;font-size:12px;font-weight:800;color:var(--soft);align-self:center}
+.cnt2::after{content:" ▾";}.tn:not([open])>summary .cnt2::after{content:" ▸"}
+.tn.d0>summary .cnt2{color:#fff}
+.tc{margin:8px 0 0 14px;padding-left:12px;border-left:2px solid var(--line)}
+.tn.aq .tc{border-left-color:#0b5d3b55}.tn.sy .tc{border-left-color:#1f6f8b55}.tn.ak .tc{border-left-color:#9a6b1255}
+.foot{text-align:center;color:var(--soft);font-size:13px;padding:0 16px 32px}
+.foot b{color:var(--green)}
+</style>
+<p class="foot">Disediakan oleh <b>Cikgu Wan_277@HuTeCS</b> · Sumber: buku <i>Amalan Sepanjang Hayat</i>. Semak bacaan dengan guru atau ustaz jika ragu.</p>
+
+<script>
+{
+const ISLAM={t:"ISLAM",e:"Agama penyerahan diri kepada Allah",c:[
+ {t:"Aqidah",n:"1",e:"Fundamental belief or foundations of faith",k:"aq",c:[
+  {t:"Iman kepada Tuhan Yang Esa (Allah)",n:"1"},{t:"Iman kepada malaikat-Nya",n:"2"},
+  {t:"Iman kepada wahyu yang terkandung di dalam kitab-kitab-Nya",n:"3",e:"Revelation · revealed books"},
+  {t:"Iman kepada pesuruh-pesuruh-Nya",n:"4",e:"Human messengers"},{t:"Iman kepada hari akhirat",n:"5",e:"Hereafter"},
+  {t:"Iman kepada qada dan qadar",n:"6",e:"Divine will · divine premeasurement"}]},
+ {t:"Syariah",n:"2",e:"Divine code of life or divine laws",k:"sy",c:[
+  {t:"‘Ibadah",n:"1",e:"Worship in the narrow sense of the word",c:[
+   {t:"Taharah",n:"1",e:"Purification"},{t:"Solat",n:"2",e:"Prayer"},{t:"Zakat",n:"3",e:"Poor dues"},{t:"Saum",n:"4",e:"Fasting"},{t:"Haji",n:"5",e:"Pilgrimage"}]},
+  {t:"Mu‘amalah",n:"2",e:"Social affairs, transactions, regulations",c:[
+   {t:"Urusan peribadi",n:"1",e:"Ahwal syakhsiyyah · personal laws",c:[
+    {t:"Perkahwinan (munakahat)",n:"a"},{t:"Perwarisan (warathah)",n:"b"},{t:"Lain-lain",n:"c"}]},
+   {t:"Urusan am",n:"2",e:"Qanun ‘am · public laws",c:[
+    {t:"Hukum perniagaan",n:"a"},{t:"Hukum jinayah",n:"b"},{t:"Hukum pemerintahan (khilafah)",n:"c"},{t:"Hukum perhubungan antarabangsa",n:"d"},{t:"Dan lain-lain",n:"e"}]}]}]},
+ {t:"Akhlak",n:"3",e:"Morality, good behaviour",k:"ak",c:[
+  {t:"Akhlak terhadap al-Khaliq",n:"1",c:[
+   {t:"Taat, ‘ubudiyyah, tawakkal",n:"a"},{t:"Taqwa, zikrullah",n:"b"},{t:"Ikhlas, sabar",n:"c"},{t:"Keredhaan Allah",n:"d"}]},
+  {t:"Akhlak terhadap makhluk",n:"2",c:[
+   {t:"Akhlak terhadap manusia",n:"1",e:"Terhadap (a) diri sendiri, (b) tetangga, (c) masyarakat — dengan nilai-nilai:",c:[
+    {t:"Keadilan",n:"1"},{t:"Kejujuran",n:"2"},{t:"Ukhuwwah",n:"3"},{t:"Syura",n:"4"},{t:"Ta‘awun",n:"5"},{t:"Musawah",n:"6"},{t:"At-takaful al-ijtima‘i",n:"7"},{t:"Ihsan",n:"8"}]},
+   {t:"Akhlak terhadap bukan manusia",n:"2",c:[
+    {t:"Tidak melakukan fasad (kerosakan)",n:"a"},{t:"Rahman (belas kasihan)",n:"b"},{t:"Adil",n:"c"}]}]}]}
+]};
+const UMUM=[
+{id:"umum-1",tajuk:"Ketika menemui jalan buntu",sub:"Doa Nabi s.a.w. di Thaif · m/s 111–112",
+ ket:"Ketika Nabi Muhammad s.a.w. hendak memasuki kota Thaif, baginda disambut dengan lemparan batu oleh penduduk Thaif. Baginda membatalkan hasrat masuk ke Thaif, lalu berundur dan berehat di sebuah kebun anggur di luar Thaif. Baginda duduk sambil termenung lalu mengucapkan doa ini. Tidak lama kemudian Jibril turun, menawarkan diri untuk melakukan apa sahaja yang dikehendaki baginda terhadap penduduk Thaif. Baginda bersabda: Aku diutus Tuhan bukan untuk mengutuk dan menyakiti manusia, tetapi untuk memanggil manusia ke jalan yang benar. Kemudian baginda berdoa (bahagian 2).",
+ parts:[
+ {t:"Doa ketika buntu dalam apa-apa masalah",ms:"m/s 111",
+  ar:"اَللّٰهُمَّ إِنِّيْ أَشْكُوْ إِلَيْكَ ضَعْفَ قُوَّتِيْ، وَقِلَّةَ حِيْلَتِيْ، وَهَوَانِيْ عَلَى النَّاسِ، يَا أَرْحَمَ الرَّاحِمِيْنَ، أَنْتَ رَبُّ الْمُسْتَضْعَفِيْنَ وَأَنْتَ رَبِّيْ، إِلٰى مَنْ تَكِلُنِيْ؟ إِلٰى بَعِيْدٍ يَتَجَهَّمُنِيْ، أَمْ إِلٰى عَدُوٍّ مَلَّكْتَهُ أَمْرِيْ؟ إِنْ لَمْ يَكُنْ بِكَ غَضَبٌ عَلَيَّ فَلَا أُبَالِيْ، وَلٰكِنْ عَافِيَتُكَ أَوْسَعُ لِيْ. أَعُوْذُ بِنُوْرِ وَجْهِكَ الَّذِيْ أَشْرَقَتْ لَهُ الظُّلُمَاتُ، وَصَلَحَ عَلَيْهِ أَمْرُ الدُّنْيَا وَالْآخِرَةِ، مِنْ أَنْ يَحِلَّ بِيْ سَخَطُكَ أَوْ يَنْزِلَ عَلَيَّ غَضَبُكَ. لَكَ الْعُتْبٰى حَتّٰى تَرْضٰى، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِكَ",
+  rumi:"Allāhumma innī ashkū ilayka ḍa‘fa quwwatī, wa qillata ḥīlatī, wa hawānī ‘alan-nās, yā arḥamar-rāḥimīn, anta rabbul-mustaḍ‘afīna wa anta rabbī, ilā man takilunī? Ilā ba‘īdin yatajahhamunī, am ilā ‘aduwwin mallaktahū amrī? In lam yakun bika ghaḍabun ‘alayya falā ubālī, wa lākin ‘āfiyatuka awsa‘u lī. A‘ūdhu binūri wajhikal-ladhī ashraqat lahuẓ-ẓulumāt, wa ṣaluḥa ‘alayhi amrud-dunyā wal-ākhirah, min an yaḥilla bī sakhaṭuka aw yanzila ‘alayya ghaḍabuk. Lakal-‘utbā ḥattā tarḍā, wa lā ḥawla wa lā quwwata illā bik.",
+  mk:"Ya Allah, aku mengadukan kepada-Mu lemahnya kekuatan diriku, sangat terbatasnya kecerdasanku dan kehinaan diriku di hadapan manusia, wahai Tuhan Yang Maha Pengasih. Engkaulah Tuhan Pemelihara sekalian orang-orang yang lemah, dan Engkaulah Tuhanku. Kepada siapakah Engkau menyerahkan aku? Kepada orang asing yang mengusir aku, atau kepada musuh yang menguasai urusanku? Asalkan Engkau tidak memurkai aku, aku tidak peduli; tetapi kemaafan-Mu (afiat-Mu) lebih luas bagiku. Aku berlindung dengan Nur Zat-Mu yang menerangi semua kegelapan, dan dengannya menjadi baik urusan dunia dan akhirat, semoga aku tidak tertimpa kemurkaan-Mu dan azab-Mu. Bagi-Mu sumber keredaan, sehingga Engkau meredai aku. Tidak ada daya dan kekuatan melainkan dengan Engkau."},
+ {t:"Doa memohon hidayah untuk kaum",ms:"m/s 112",
+  ar:"اَللّٰهُمَّ اهْدِ قَوْمِيْ فَإِنَّهُمْ لَا يَعْلَمُوْنَ",
+  rumi:"Allāhummahdi qawmī fa innahum lā ya‘lamūn.",
+  mk:"Ya Allah, berilah petunjuk kepada kaumku, kerana mereka masih belum mengetahui bahawa yang aku bawa ini adalah baik."}
+]},
+{id:"umum-2",tajuk:"Memperkuat ingatan (mudah menghafal)",sub:"Ayat-ayat al-Quran · m/s 112–113",parts:[
+ {t:"Ar-Rahman ayat 1–6",ms:"m/s 112",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"اَلرَّحْمٰنُ ﴿١﴾ عَلَّمَ الْقُرْآنَ ﴿٢﴾ خَلَقَ الْإِنْسَانَ ﴿٣﴾ عَلَّمَهُ الْبَيَانَ ﴿٤﴾ اَلشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ ﴿٥﴾ وَالنَّجْمُ وَالشَّجَرُ يَسْجُدَانِ ﴿٦﴾",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Ar-raḥmān. ‘Allamal-qur’ān. Khalaqal-insān. ‘Allamahul-bayān. Ash-shamsu wal-qamaru biḥusbān. Wan-najmu wash-shajaru yasjudān.",
+  mk:"Allah Yang Maha Pemurah, yang mengajarkan al-Quran. Dia menjadikan insan dan mengajarnya pandai berkata-kata. Matahari dan bulan beredar dengan perhitungan. Bintang dan pepohonan sujud kepada-Nya."},
+ {t:"Al-Qiyamah ayat 16–19",ms:"m/s 113",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"لَا تُحَرِّكْ بِهٖ لِسَانَكَ لِتَعْجَلَ بِهٖ ﴿١٦﴾ إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ ﴿١٧﴾ فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ ﴿١٨﴾ ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ ﴿١٩﴾",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Lā tuḥarrik bihī lisānaka lita‘jala bih. Inna ‘alaynā jam‘ahū wa qur’ānah. Fa idhā qara’nāhu fattabi‘ qur’ānah. Thumma inna ‘alaynā bayānah.",
+  mk:"Janganlah engkau gerakkan lidahmu (membaca al-Quran) kerana hendak cepat-cepat menguasainya. Sesungguhnya Kamilah yang mengumpulkannya (dalam dadamu) dan membacakannya. Apabila Kami telah membacakannya, maka ikutilah bacaannya itu. Kemudian, Kamilah yang menjelaskannya."},
+ {t:"Al-Buruj ayat 21–22",ms:"m/s 113",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"بَلْ هُوَ قُرْآنٌ مَجِيْدٌ ﴿٢١﴾ فِيْ لَوْحٍ مَحْفُوْظٍ ﴿٢٢﴾",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Bal huwa qur’ānum majīd. Fī lawḥim maḥfūẓ.",
+  mk:"Bahkan ia adalah al-Quran yang mulia, yang tertulis di Lauh Mahfuz (papan yang terpelihara)."}
+]},
+{id:"umum-3",tajuk:"Cepat tanggap dalam memahami ilmu",sub:"m/s 113–114",parts:[
+ {t:"Doa cepat faham ilmu",ms:"m/s 113–114",
+  ar:"اَللّٰهُمَّ أَلْهِمْنِيْ عِلْمًا أَعْرِفُ بِهٖ أَوَامِرَكَ، وَأَعْرِفُ بِهٖ نَوَاهِيَكَ، وَارْزُقْنِيْ اللّٰهُمَّ بَلَاغَةَ فَهْمِ النَّبِيِّيْنَ، وَفَصَاحَةَ حِفْظِ الْمُرْسَلِيْنَ، وَسُرْعَةَ إِلْهَامِ الْمَلَائِكَةِ الْمُقَرَّبِيْنَ، وَأَكْرِمْنِيْ اللّٰهُمَّ بِنُوْرِ الْعِلْمِ وَسُرْعَةِ الْفَهْمِ، وَأَخْرِجْنِيْ مِنْ ظُلُمَاتِ الْوَهْمِ، وَافْتَحْ لِيْ أَبْوَابَ رَحْمَتِكَ، وَعَلِّمْنِيْ أَسْرَارَ حِكْمَتِكَ، يَا رَبَّ الْعَالَمِيْنَ",
+  rumi:"Allāhumma alhimnī ‘ilman a‘rifu bihī awāmirak, wa a‘rifu bihī nawāhiyak, warzuqniyallāhumma balāghata fahmin-nabiyyīn, wa faṣāḥata ḥifẓil-mursalīn, wa sur‘ata ilhāmil-malā’ikatil-muqarrabīn, wa akrimniyallāhumma binūril-‘ilmi wa sur‘atil-fahm, wa akhrijnī min ẓulumātil-wahm, waftaḥ lī abwāba raḥmatik, wa ‘allimnī asrāra ḥikmatik, yā rabbal-‘ālamīn.",
+  mk:"Ya Allah, ilhamkanlah aku dengan ilmu yang dapat menjadi alat untuk mengetahui semua suruhan-Mu, dan dapat untuk mengetahui semua larangan-Mu. Berikanlah kepadaku ya Allah kefahaman yang mendalam seperti para Nabi, kefasihan hafalan para Rasul, dan cepatnya ilham para malaikat Muqarrabin. Dan kurniakanlah kepadaku ya Allah cahaya ilmu dan cepat menangkap dalam kefahaman. Dan keluarkanlah aku dari kegelapan keraguan. Dan bukalah untukku semua pintu rahmat-Mu. Dan ajarkanlah kepadaku rahsia hikmah-Mu, ya Tuhan semesta alam."}
+]},
+{id:"umum-4",tajuk:"Mencerdaskan otak dan tidak mudah lupa",sub:"m/s 114–115",parts:[
+ {t:"Doa cerdas akal dan kuat ingatan",ms:"m/s 114–115",
+  ar:"اَللّٰهُمَّ نَوِّرْ بِالْكِتَابِ بَصَرِيْ، وَاشْرَحْ بِهٖ صَدْرِيْ، وَاسْتَعْمِلْ بِهٖ بَدَنِيْ، وَأَطْلِقْ بِهٖ لِسَانِيْ، وَقَوِّ بِهٖ جَنَانِيْ، وَأَسْرِعْ بِهٖ فَهْمِيْ، وَقَوِّ بِهٖ عَزْمِيْ، بِحَوْلِكَ وَقُوَّتِكَ، فَإِنَّهُ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ. اَللّٰهُمَّ إِنِّي اسْتَوْدَعْتُكَ مَا عَلَّمْتَنِيْهِ فَارْدُدْهُ إِلَيَّ عِنْدَ حَاجَتِيْ إِلَيْهِ، وَلَا تُنْسِنِيْهِ يَا رَبَّ الْعَالَمِيْنَ",
+  rumi:"Allāhumma nawwir bil-kitābi baṣarī, washraḥ bihī ṣadrī, wasta‘mil bihī badanī, wa aṭliq bihī lisānī, wa qawwi bihī janānī, wa asri‘ bihī fahmī, wa qawwi bihī ‘azmī, biḥawlika wa quwwatik, fa innahū lā ḥawla wa lā quwwata illā bika yā arḥamar-rāḥimīn. Allāhumma innis-tawda‘tuka mā ‘allamtanīhi fardud-hu ilayya ‘inda ḥājatī ilayh, wa lā tunsinīhi yā rabbal-‘ālamīn.",
+  mk:"Ya Allah, terangilah pandanganku dengan al-Quran, dan dengannya lapangkanlah hatiku, dan dapatlah kiranya aku beramal dengannya. Dan lancarkanlah lidahku dalam mengucapkannya, dan teguhkanlah hatiku dengannya. Dan percepatkanlah kefahamanku dengannya, dan teguhkanlah tujuanku dengannya, dengan sebab daya-Mu dan kekuatan-Mu. Kerana sesungguhnya tiada daya untuk melakukan taat dan tiada upaya untuk menjauhi maksiat melainkan dengan pertolongan-Mu, ya Tuhan Yang Maha Pengasih. Ya Allah, aku menitipkan kepada-Mu ilmu yang telah Engkau ajarkan kepadaku, maka perkenankanlah kiranya Engkau mengembalikannya kepadaku ketika aku memerlukannya. Dan janganlah Engkau membuatku melupakannya, ya Tuhan semesta alam."}
+]}
+];
+
+const KHUSYUK=[
+ [1,"p","Sembahyang berjemaah (yang paling afdal ialah di masjid)."],
+ [2,"p","Menjaga makanan dan minuman supaya halal dimakan dan diminum, dan yang didapati daripada punca yang halal; begitu juga makanan yang syubhat (yang kesamaran hukumnya, seperti makanan yang dikatakan ada dicampurkan benda-benda yang haram tetapi tidak jelas). (Memakan seekor semut mematikan hati 40 hari.)"],
+ [3,"p","Membanyakkan sedekah kepada fakir miskin."],
+ [4,"p","Jangan sembahyang dengan menahan buang air besar atau air kecil, dan selesaikan atau perkemaskan segala urusan supaya tidak timbul kebimbangan dalam sembahyang."],
+ [5,"p","Mengambil wuduk dengan sempurna supaya air mengena semua anggota-anggota yang wajib, serta mengingati niat atau doa apabila air melalui tiap-tiap anggota."],
+ [6,"p","Memakai pakaian yang bersih dan kemas seperti akan menghadap orang besar."],
+ [7,"p","Sembahyang di awal waktu (melainkan jika ada majlis ilmu atau majlis zikir, maka sembahyang Isyak sunat dilambatkan sehingga selesai majlis itu)."],
+ [8,"p","Tempat sujud dipastikan supaya tidak ada gambar yang boleh mengganggu fikiran atau membimbangkan hati."],
+ [9,"h","Mengingatkan mati dan kemungkinannya sembahyang itu yang terakhir sekali dalam hidupnya."],
+ [10,"h","Menyedari bahawa ia sedang berhadapan dengan Allah yang Maha Agung dan Maha Mengetahui segala rahsia hamba-Nya."],
+ [11,"h","Memenuhkan dada dengan perasaan takut dan rendah diri terhadap Allah yang melihat segala gerak geri kita."],
+ [12,"h","Memahami segala bacaan dalam sembahyang termasuk ayat-ayat Quran dan segala zikir."],
+ [13,"p","Sebelum mengangkat takbir, membaca surah an-Nas, selawat kepada Nabi, istighfar dan apa-apa bacaan untuk menjauhkan gangguan syaitan."],
+ [14,"s","Memandang ke tempat sujud dan tidak terlalu banyak menggerakkan anggota dan berpaling semasa dalam sembahyang."],
+ [15,"h","Memusatkan seluruh ingatan kepada sembahyang."],
+ [16,"s","Memanjangkan semasa rukuk dan sujud."],
+ [17,"p","Memastikan tidak ada gangguan di dalam kawasan kita sembahyang."],
+ [18,"s","Jangan memandang ke kiri dan ke kanan."],
+ [19,"s","Hendaklah memandang ke tempat sujud."]
+];
+const TQ_UMUM=[
+ "Sembahyang fardu berjemaah.",
+ "Mendirikan sembahyang-sembahyang sunat yang tertentu, khususnya sunat Tahajjud dan Witir di waktu malam; Isyraq, Dhuha, Awwabin, Tasbih, Rawatib dan lain-lain.",
+ "Membaca al-Quran dan tafsir.",
+ "Menghadiri majlis ilmu seperti ceramah, kelas agama dan lain-lain.",
+ "Puasa sunat pada hari Khamis dan Isnin, atau pada 13, 14 dan 15 hb. (dipanggil hari-hari bulan cerah), atau pada 28, 29 dan 30 hb. (dipanggil hari-hari bulan gelap). Haram berpuasa pada 1 Syawal, 10, 11, 12 dan 13 Zulhijjah.",
+ "Membaca segala wirid dan doa harian.",
+ "Bersedekah.",
+ "Mengerjakan umrah jika mampu, khususnya pada bulan Ramadhan.",
+ "Memelihara mulut, mata, telinga dan anggota-anggota lain dari perbuatan maksiat dan yang keji.",
+ "Mengingati mati dan menziarahi saudara/sahabat yang sakit dan yang mati, sembahyang mayat dan menghantarnya ke kubur.",
+ "Menziarahi sahabat handai, saudara-mara, lebih-lebih lagi orang-orang alim, para ulamak dan tuan-tuan guru.",
+ "Amar makruf dan nahi mungkar."
+];
+const TQ=[
+ {no:1,n:"Muharram",ar:"مُحَرَّم",ms:"m/s 4",items:[
+   {d:"1–9 hb.",t:"Sunat puasa"},{d:"10 hb. (Hari Asyura)",t:"Sunat puasa"},
+   {t:"Menyapu kepala anak yatim"},{t:"Bersedekah kepada fakir miskin"},{t:"Bercelak mata"},{t:"Meluaskan perbelanjaan keluarga"},
+   {t:"Memperbanyakkan bacaan Ḥasbunallāh (sekurang-kurangnya 70 kali) — lihat bacaan di bawah"}],
+  bac:[{t:"Ḥasbunallāh wa ni‘mal-wakīl",nota:"Sekurang-kurangnya 70 kali",kira:70,
+   ar:"حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ، نِعْمَ الْمَوْلٰى وَنِعْمَ النَّصِيْرُ",
+   rumi:"Ḥasbunallāhu wa ni‘mal-wakīl, ni‘mal-mawlā wa ni‘man-naṣīr.",
+   mk:"Cukuplah Allah bagi kami, dan Dialah sebaik-baik pengurus; Dialah sebaik-baik pelindung dan sebaik-baik penolong. (Maksud ini ditambah; tiada dalam buku.)"}]},
+ {no:2,n:"Safar",ar:"صَفَر",ms:"m/s 4",kosong:1},
+ {no:3,n:"Rabiulawwal",ar:"رَبِيْعُ الْأَوَّل",ms:"m/s 5",kosong:1},
+ {no:4,n:"Rabiulakhir",ar:"رَبِيْعُ الْآخِر",ms:"m/s 5",kosong:1},
+ {no:5,n:"Jamadilawwal",ar:"جُمَادَى الْأُوْلٰى",ms:"m/s 5",kosong:1},
+ {no:6,n:"Jamadilakhir",ar:"جُمَادَى الْآخِرَة",ms:"m/s 5",kosong:1},
+ {no:7,n:"Rejab",ar:"رَجَب",alias:"Bulan Allah",ms:"m/s 5–6",items:[
+   {d:"Puasa 1 hari",t:"Mendapat keredhaan yang besar dari Allah"},
+   {d:"Puasa 2 hari",t:"Mendapat kemuliaan dari Allah"},
+   {d:"Puasa 3 hari",t:"Akan diselamatkan oleh Allah akan bahaya dunia, seksa akhirat, penyakit gila dan fitnah syaitan dan dajjal"},
+   {d:"Puasa 7 hari",t:"Ditutup 7 pintu neraka"},
+   {d:"Puasa 8 hari",t:"Dibuka 8 pintu syurga"},
+   {d:"Puasa 10 hari",t:"Allah akan memakbulkan permintaannya"},
+   {d:"Puasa 15 hari",t:"Allah akan menghapuskan dosa yang telah lalu dan mengganti semua kejahatan dengan kebaikan"},
+   {t:"Tambahan puasa menambah pahalanya"},
+   {t:"Membaca surah al-Ikhlas 11 kali setiap hari atau lebih"},
+   {t:"Membaca al-Quran"},
+   {t:"Membanyakkan doa, istighfar dan lain-lain — lihat bacaan di bawah"},
+   {d:"27 hb. Israk Mikraj",t:"Digalakkan membaca atau mendengar kisah-kisah berkenaan peristiwa ini dan mengerjakan puasa sunat"}],
+  bac:[
+   {t:"Istighfar Rejab",nota:"1–30 Rejab · 70 kali (selepas Subuh dan Asar)",kira:70,
+    ar:"اَللّٰهُمَّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَتُبْ عَلَيَّ",
+    rumi:"Allāhummaghfir lī warḥamnī wa tub ‘alayya.",
+    mk:"Ya Allah, ampunilah aku, rahmatilah aku dan terimalah taubatku. (Maksud ini ditambah; tiada dalam buku.)"},
+   {t:"Tasbih 1–10 Rejab",nota:"1–10 Rejab · 100 kali",kira:100,
+    ar:"سُبْحَانَ اللّٰهِ الْحَيِّ الْقَيُّوْمِ",
+    rumi:"Subḥānallāhil-ḥayyil-qayyūm.",
+    mk:"Maha Suci Allah Yang Maha Hidup lagi Maha Berdiri Sendiri. (Maksud ini ditambah; tiada dalam buku.)"},
+   {t:"Tasbih 11–20 Rejab",nota:"11–20 Rejab · 100 kali",kira:100,
+    ar:"سُبْحَانَ اللّٰهِ الْأَحَدِ الصَّمَدِ",
+    rumi:"Subḥānallāhil-aḥadiṣ-ṣamad.",
+    mk:"Maha Suci Allah Yang Maha Esa, tempat bergantung segala makhluk. (Maksud ini ditambah; tiada dalam buku.)"},
+   {t:"Tasbih 21–30 Rejab",nota:"21–30 Rejab · 100 kali",kira:100,
+    ar:"سُبْحَانَ اللّٰهِ الرَّءُوْفِ",
+    rumi:"Subḥānallāhir-ra’ūf.",
+    mk:"Maha Suci Allah Yang Maha Belas Kasihan. (Maksud ini ditambah; tiada dalam buku.)"}]},
+ {no:8,n:"Syaaban",ar:"شَعْبَان",ms:"m/s 6",items:[
+   {d:"15 hb. Nisfu Syaaban",t:"Hidupkan malamnya dengan membaca Yasin 3 kali dan berdoa supaya (i) panjang umur serta dapat beribadat, (ii) murah rezeki, (iii) tetapkan iman — dan ibadat-ibadat lain"},
+   {t:"Digalakkan berpuasa kecuali hari syak, iaitu 30 hb. Syaaban"}],
+  nota:"Amalan Nisfu Syaaban ini bercanggah pendapat ulamak, terpulanglah kepada kita. Walau bagaimanapun, jangan dii‘tiqadkan bahawa malam ini sahaja, tetapi boleh dibuat pada bila-bila masa dan tidak semestinya baca tiga kali."},
+ {no:9,n:"Ramadhan",ar:"رَمَضَان",alias:"Bulan Puasa, Bulan al-Quran, Bulan Sedekah, Bulan Sembahyang Malam dan Bulan Sabar",ms:"m/s 6–7",items:[
+   {t:"Doa pada awal malam Ramadhan — lihat bacaan di bawah"},
+   {t:"Sembahyang sunat Tarawih dan Witir pada waktu malam"},
+   {t:"Membanyakkan membaca al-Quran"},
+   {t:"Membanyakkan sedekah"},
+   {t:"Membanyakkan ibadat di waktu malam, khususnya malam 21 hb. sehingga malam 30 hb."},
+   {t:"Mengerjakan umrah (jika mampu) kerana pahala satu umrah bulan ini menyamai pahala satu haji"}],
+  bac:[{t:"Doa pada awal malam Ramadhan",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+   ar:"اَللّٰهُ أَكْبَرُ، اَللّٰهُ أَكْبَرُ. اَللّٰهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيْمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّيْ وَرَبُّكَ اللّٰهُ",
+   rumi:"Bismillāhir-raḥmānir-raḥīm. Allāhu akbar, Allāhu akbar. Allāhumma ahillahū ‘alaynā bil-amni wal-īmāni was-salāmati wal-islām, rabbī wa rabbukallāh.",
+   mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani. Allah Maha Besar, Allah Maha Besar. Ya Allah, terbitkanlah anak bulan ini ke atas kami dengan keamanan, keimanan, keselamatan dan Islam. Tuhanku dan Tuhanmu (wahai anak bulan) ialah Allah. (Maksud ini ditambah; tiada dalam buku.)"}]},
+ {no:10,n:"Syawal",ar:"شَوَّال",ms:"m/s 7",items:[
+   {t:"Membayar zakat fitrah sebelum sembahyang sunat Aidilfitri"},
+   {t:"Sembahyang sunat Aidilfitri / Hari Raya"},
+   {t:"Puasa 6 hari dalam bulan Syawal setelah sempurna puasa Ramadhan mendapat pahala puasa setahun"},
+   {t:"Membaca takbir sehingga sembahyang Aidilfitri"},
+   {t:"Hidupkan malam 1 Syawal dengan banyak beribadat"}]},
+ {no:11,n:"Zulkaedah",ar:"ذُو الْقَعْدَة",ms:"m/s 7",kosong:1},
+ {no:12,n:"Zulhijjah",ar:"ذُو الْحِجَّة",ms:"m/s 8–11",items:[
+   {d:"1–8 hb.",t:"Sunat berpuasa"},
+   {d:"8 hb.",t:"Hidupkan malamnya dengan banyak beribadat"},
+   {d:"9 hb. (Hari Wukuf di Arafah)",t:"Hidupkan malamnya dengan banyak beribadat · Disunatkan berpuasa bagi orang yang tidak mengerjakan haji · Membaca surah al-Ikhlas 1000 kali"},
+   {d:"10 hb.",t:"Hari Raya Haji: sembahyang sunat Hari Raya Korban, membaca takbir, melakukan korban/sedekah"},
+   {d:"11, 12 & 13 hb. (Hari-hari Tasyrik)",t:"Hidupkan malamnya dengan banyak beribadat · Takbir selepas sembahyang waktu"},
+   {d:"29 atau 30 hb.",t:"Selepas sembahyang Asar membaca Doa Akhir Tahun; selepas sembahyang Maghrib membaca Doa Awal Tahun — lihat bacaan di bawah"}],
+  bac:[
+   {t:"Doa Akhir Tahun",nota:"29 atau 30 Zulhijjah · selepas sembahyang Asar",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+    ar:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ وَسَلَّمَ ۝ اَللّٰهُمَّ مَا عَمِلْتُ فِيْ هٰذِهِ السَّنَةِ مِمَّا نَهَيْتَنِيْ عَنْهُ فَلَمْ أَتُبْ مِنْهُ، وَلَمْ تَرْضَهُ وَلَمْ تَنْسَهُ، وَحَلِمْتَ عَلَيَّ بَعْدَ قُدْرَتِكَ عَلٰى عُقُوْبَتِيْ، وَدَعَوْتَنِيْ إِلَى التَّوْبَةِ مِنْهُ بَعْدَ جُرْأَتِيْ عَلٰى مَعْصِيَتِكَ، فَإِنِّيْ أَسْتَغْفِرُكَ فَاغْفِرْ لِيْ، وَمَا عَمِلْتُ فِيْهَا مِمَّا تَرْضَاهُ وَوَعَدْتَنِيْ عَلَيْهِ الثَّوَابَ فَأَسْأَلُكَ ۝ اَللّٰهُمَّ يَا كَرِيْمُ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ أَنْ تَتَقَبَّلَهُ مِنِّيْ، وَلَا تَقْطَعْ رَجَائِيْ مِنْكَ يَا كَرِيْمُ ۝ وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ وَسَلَّمَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ. آمِيْن",
+    rumi:"Bismillāhir-raḥmānir-raḥīm. Alḥamdu lillāhi rabbil-‘ālamīn, wa ṣallallāhu ‘alā sayyidinā wa mawlānā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī wa sallam. Allāhumma mā ‘amiltu fī hādhihis-sanati mimmā nahaytanī ‘anhu falam atub minh, wa lam tarḍahu wa lam tansah, wa ḥalimta ‘alayya ba‘da qudratika ‘alā ‘uqūbatī, wa da‘awtanī ilat-tawbati minhu ba‘da jur’atī ‘alā ma‘ṣiyatik, fa innī astaghfiruka faghfir lī, wa mā ‘amiltu fīhā mimmā tarḍāhu wa wa‘adtanī ‘alayhith-thawāba fa as’aluk. Allāhumma yā karīmu yā dhal-jalāli wal-ikrām, an tataqabbalahū minnī wa lā taqṭa‘ rajā’ī minka yā karīm. Wa ṣallallāhu ‘alā sayyidinā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī wa sallam, wal-ḥamdu lillāhi rabbil-‘ālamīn. Āmīn.",
+    mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Penyayang. Segala puji bagi Allah Tuhan pemerintah alam, rahmat Allah ke atas penghulu kami Nabi Muhammad s.a.w. Ya Allah, apa yang aku kerjakan pada tahun ini daripada perkara yang Engkau tegah, aku tidak bertaubat daripadanya dan Engkau tidak meredhainya, dan Engkau tidak melupainya, dan Engkau tidak memarahi daku sedangkan Engkau berkuasa menyeksa akan daku, dan Engkau memerintahkan daku untuk bertaubat setelah aku berani melakukan maksiat terhadap-Mu, maka aku memohon keampunan kepada-Mu, ampunilah akan daku. Dan daripada yang aku lakukan padanya daripada perkara yang Engkau redha dan Engkau menjanjikan untuk memberi pahala, oleh itu aku pohonlah daripada-Mu, ya Allah, wahai Tuhan yang Maha Pemurah, wahai Tuhan yang mempunyai kebesaran dan kemuliaan, Engkau terimalah dariku, janganlah Engkau putuskan harapanku terhadap-Mu wahai Tuhan yang Maha Mulia. Allah telah menurunkan rahmat dan kesejahteraan-Nya ke atas penghulu kami Nabi Muhammad s.a.w., ke atas keluarga dan sahabat handainya."},
+   {t:"Doa Awal Tahun (menyambut tahun baru)",nota:"Malam 1 Muharram · selepas sembahyang Maghrib",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+    ar:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ وَسَلَّمَ ۝ اَللّٰهُمَّ أَنْتَ الْأَبَدِيُّ الْقَدِيْمُ الْأَوَّلُ، وَعَلٰى فَضْلِكَ الْعَظِيْمِ وَجُوْدِكَ الْمُعَوَّلُ، وَهٰذَا عَامٌ جَدِيْدٌ قَدْ أَقْبَلَ، نَسْأَلُكَ الْعِصْمَةَ فِيْهِ مِنَ الشَّيْطَانِ وَأَوْلِيَائِهٖ وَجُنُوْدِهٖ ۝ وَالْعَوْنَ عَلٰى هٰذِهِ النَّفْسِ الْأَمَّارَةِ بِالسُّوْءِ ۝ وَالْاِشْتِغَالَ بِمَا يُقَرِّبُنِيْ إِلَيْكَ زُلْفٰى، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا أَرْحَمَ الرَّاحِمِيْنَ، وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَأَصْحَابِهٖ وَسَلَّمَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ. آمِيْن",
+    rumi:"Bismillāhir-raḥmānir-raḥīm. Alḥamdu lillāhi rabbil-‘ālamīn, wa ṣallallāhu ‘alā sayyidinā wa mawlānā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī wa sallam. Allāhumma antal-abadiyyul-qadīmul-awwal, wa ‘alā faḍlikal-‘aẓīmi wa jūdikal-mu‘awwal, wa hādhā ‘āmun jadīdun qad aqbal, nas’alukal-‘iṣmata fīhi minash-shayṭāni wa awliyā’ihī wa junūdih, wal-‘awna ‘alā hādhihin-nafsil-ammārati bis-sū’, wal-ishtighāla bimā yuqarribunī ilayka zulfā, yā dhal-jalāli wal-ikrām, yā arḥamar-rāḥimīn. Wa ṣallallāhu ‘alā sayyidinā wa mawlānā Muḥammadin wa ‘alā ālihī wa aṣḥābihī wa sallam, wal-ḥamdu lillāhi rabbil-‘ālamīn. Āmīn.",
+    mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani. Segala puji bagi Allah Tuhan pemerintah seluruh alam. Allah menurunkan rahmat dan kesejahteraan-Nya ke atas penghulu kami Nabi Muhammad s.a.w., ke atas keluarga dan sahabat handainya. Ya Allah, Engkaulah yang abadi lagi kekal dan tidak ada permulaan. Di atas kurniaan-Mu yang besar dan kemurahan-Mu yang luas (kami bergantung). Ini adalah tahun yang baru, baru sahaja muncul. Kami memohon kepada-Mu supaya memelihara kami daripada syaitan, penyokong-penyokong dan tentera-tenteranya, serta menolong kami menentang nafsu yang mengajak kepada kejahatan, dan menolong akan daku supaya sibuk melakukan amalan untuk mendekatkan daku kepada-Mu, wahai Tuhan yang mempunyai kebesaran dan kemuliaan, wahai Tuhan yang Maha Pemurah lagi Maha Mengasihani. Allah telah menurunkan rahmat dan kesejahteraan-Nya ke atas penghulu kami Nabi Muhammad s.a.w., keluarga dan sahabatnya kesemua. Segala puji bagi Allah Tuhan pemerintah alam. Amin."}]}
+];
+
+const SOLAT=[
+{id:"harian",tajuk:"A. Sembahyang Harian",items:[
+ {no:1,n:"Sunat Subuh",r:"2",s:["Al-Insyirah","Al-Fil"]},
+ {no:2,n:"Fardu Subuh",f:1,r:"2",s:["As-Sajdah","Al-Insan"],nota:"Surah ini dibaca pada pagi Jumaat"},
+ {no:3,n:"Sunat Dhuha",masa:"24 minit selepas naik matahari sehingga tergelincir matahari",r:"2 / 4 / 6 / 8",s:["Asy-Syams / Al-Kafirun / Ayat Kursi","Ad-Dhuha / Al-Ikhlas / Al-Kafirun"]},
+ {no:4,n:"Sunat Zuhur (Qobliyatan)",r:"2",s:["Bebas"]},
+ {no:5,n:"Sunat Zuhur (Qobliyatan)",r:"2",tm:1,s:["Bebas"]},
+ {no:6,n:"Fardu Zuhur",f:1,r:"4",s:["Bebas"]},
+ {no:7,n:"Sunat Zuhur (Ba‘diyatan)",r:"2",s:["Bebas"]},
+ {no:8,n:"Sunat Zuhur (Ba‘diyatan)",r:"2",tm:1,s:["Bebas"]},
+ {no:9,n:"Sunat Asar (sebelum)",r:"4",s:[],nota:"Sedikit sangat pendapat yang menggalakkan dua rakaat"},
+ {no:10,n:"Fardu Asar",f:1,r:"4",s:["Bebas"]},
+ {no:11,n:"Sunat Maghrib (Qobliyatan)",r:"2",tm:1,s:["Bebas"]},
+ {no:12,n:"Fardu Maghrib",f:1,r:"3",s:["Al-Kafirun","Al-Ikhlas"],nota:"Surah ini dibaca pada malam Jumaat · tanpa bercakap-cakap sebelum sunat Ba‘diyatan"},
+ {no:13,n:"Sunat Maghrib (Ba‘diyatan)",r:"2",s:["Bebas"]},
+ {no:14,n:"Sunat Awwabin",masa:"Di antara Maghrib dan Isyak",r:"6",s:["Rakaat pertama: Al-Ikhlas 6 kali, Al-Falaq 1 kali, An-Nas 1 kali","Rakaat seterusnya: Al-Kafirun dan Al-Ikhlas"],raw:1},
+ {no:15,n:"Sunat Isyak (Qobliyatan)",r:"2",tm:1,s:["Bebas"]},
+ {no:16,n:"Fardu Isyak",f:1,r:"4",s:["Al-Jumu‘ah dan Al-Munafiqun pada malam Jumaat"],raw:1,nota:"Tanpa bercakap-cakap sebelum sunat Ba‘diyatan"},
+ {no:17,n:"Sunat Isyak (Ba‘diyatan)",r:"2",s:["Bebas"]},
+ {no:18,n:"Sunat Tahajjud",masa:"Selepas tengah malam sehingga masuk Subuh, dengan syarat tidur dahulu",r:"Tiada had · sekurang-kurangnya 2",s:["Ayat Kursi / Al-Kafirun","Al-Ikhlas"]},
+ {no:19,n:"Sunat Witir",masa:"Selepas Isyak / Tahajjud dan sebelum masuk waktu Subuh (tidur)",r:"1 / 3 / 5 / 7 / 9 / 11",s:["Rakaat pertama: Al-A‘la","Rakaat kedua: Al-Kafirun","Rakaat ketiga: Al-Ikhlas, Al-Falaq dan An-Nas"],raw:1},
+ {no:20,n:"Sunat Wuduk",masa:"Selepas tiap-tiap kali mengambil wuduk",r:"2",s:["At-Takathur","Al-Ikhlas"]}
+]},
+{id:"khusus",tajuk:"B. Sembahyang Khusus",items:[
+ {no:1,n:"Sunat Tasbih",masa:"Jika ada kelapangan, dirikan pada malam Jumaat dan pagi Jumaat",r:"4",rn:"Siang: 4 rakaat satu salam · Malam: 4 rakaat dua salam",s:["At-Takathur / Ad-Dhuha","Al-‘Asr / Al-Insyirah","Al-Kafirun / Al-Kauthar","Al-Ikhlas / An-Nas"]},
+ {no:2,n:"Sunat Hajat",masa:"Bila perlu",r:"2 hingga 12",rn:"2 / 4 / 6 / 8 / 10 / 12 rakaat",s:["Ayat Kursi dan 11 kali Al-Kafirun","Āmanar-rasūl … al-kāfirīn (Al-Baqarah 285–286) dan 11 kali Al-Ikhlas"]},
+ {no:3,n:"Sunat Istikharah",masa:"Bila perlu",r:"2",s:["Al-Kafirun","Al-Ikhlas"]},
+ {no:4,n:"Sunat Taubat",masa:"Bila perlu",r:"2",s:["Ayat Kursi 11 kali","Al-Ikhlas 11 kali"]},
+ {no:5,n:"Sunat Tahiyyatul Masjid",r:"2",s:["Bebas"]},
+ {no:6,n:"Sembahyang Jenazah",f:1,fk:1,masa:"Fardu kifayah",r:"4 takbir",s:["Takbir 1: Al-Fatihah","Takbir 2: Selawat ke atas Nabi","Takbir 3: Doa","Takbir 4: Salam"],raw:1,nota:"Bacaan selepas tiap-tiap takbir"},
+ {no:7,n:"Sunat Musafir",r:"2",s:["Al-Kafirun","Al-Ikhlas"]},
+ {no:8,n:"Sunat Perhentian",masa:"Apabila singgah di satu tempat dalam musafir",r:"2",s:["Al-Kafirun","Al-Ikhlas"],nota:"Sama seperti Sunat Musafir"},
+ {no:9,n:"Sunat Qudum",masa:"Apabila sampai di tempat bermusafir",r:"2",s:["Al-Kafirun","Al-Ikhlas"],nota:"Sama seperti Sunat Musafir"},
+ {no:10,n:"Sunat Hari Raya Aidilfitri",r:"2",s:["Mengikut imam"],raw:1},
+ {no:11,n:"Sunat Hari Raya Aidiladha",r:"2",s:["Mengikut imam"],raw:1},
+ {no:12,n:"Sunat Ihram",masa:"Apabila memakai ihram untuk mengerjakan umrah atau haji",r:"2",s:["Al-Kafirun","Al-Ikhlas"]},
+ {no:13,n:"Sunat Tawaf di Masjidil Haram",masa:"Kalau boleh di belakang Makam Nabi Ibrahim",r:"2",s:["Al-Kafirun","Al-Ikhlas"],nota:"Sama seperti Sunat Ihram"},
+ {no:14,n:"Sunat (mutlak) di Hijr Ismail",masa:"Di Masjidil Haram",r:"2",s:["Al-Kafirun","Al-Ikhlas"],nota:"Sama seperti Sunat Ihram"}
+]},
+{id:"jumaat",tajuk:"Pada Hari Jumaat",items:[
+ {no:15,n:"Sunat Jumaat (Qobliyatan)",r:"2",tm:1,s:["Bebas"]},
+ {no:16,n:"Fardu Jumaat",f:1,masa:"Wajib berjemaah",r:"2",s:["Al-A‘la dan Al-Ghasyiah"],raw:1,nota:"Nabi s.a.w. kerap kali membaca surah ini"},
+ {no:17,n:"Sunat Jumaat (Ba‘diyatan)",r:"2",s:["Bebas"]}
+]}
+];
+
+const FATIHAH={ar:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ﴿١﴾ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ ﴿٢﴾ الرَّحْمٰنِ الرَّحِيْمِ ﴿٣﴾ مٰلِكِ يَوْمِ الدِّيْنِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ ﴿٥﴾ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ﴿٦﴾ صِرَاطَ الَّذِيْنَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّالِّيْنَ ﴿٧﴾",
+ rumi:"Bismillāhir-raḥmānir-raḥīm. Alḥamdu lillāhi rabbil-‘ālamīn. Ar-raḥmānir-raḥīm. Māliki yawmid-dīn. Iyyāka na‘budu wa iyyāka nasta‘īn. Ihdinaṣ-ṣirāṭal-mustaqīm. Ṣirāṭal-ladhīna an‘amta ‘alayhim ghayril-maghḍūbi ‘alayhim wa laḍ-ḍāllīn.",
+ mk:"Dengan nama Allah Yang Maha Pemurah, lagi Maha Mengasihani. Segala puji tertentu bagi Allah, Tuhan yang memelihara dan mentadbirkan sekalian alam. Yang Maha Pemurah, lagi Maha Mengasihani. Yang Menguasai pemerintahan hari Pembalasan (hari Akhirat). Engkaulah sahaja (Ya Allah) yang kami sembah, dan kepada Engkaulah sahaja kami memohon pertolongan. Tunjukilah kami jalan yang lurus, iaitu jalan orang-orang yang Engkau telah kurniakan nikmat kepada mereka, bukan (jalan) orang-orang yang Engkau telah murkai, dan bukan pula (jalan) orang-orang yang sesat."};
+const BAS="بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ";
+const WIRID=[
+{id:"wirid-1",tajuk:"Selepas salam",sub:"Bacaan 1–4 · m/s 21–22",parts:[
+ {no:1,t:"Selepas memberi salam ke kanan",ms:"m/s 21",lbl:"Jika berjemaah (ramai)",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ",
+  alt:[{l:"Jika bersendirian (seorang)",ar:"اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ"}],
+  rumi:"Ramai: Allāhumma innā nas’aluka riḍāka wal-jannah. Seorang: Allāhumma innī as’aluka riḍāka wal-jannah.",
+  mk:"Ya Allah, aku (kami) memohon keredhaan dan syurga-Mu."},
+ {no:2,t:"Selepas memberi salam ke kiri",ms:"m/s 21",
+  ar:"وَنَعُوْذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ",
+  rumi:"Wa na‘ūdhu bika min sakhaṭika wan-nār.",
+  mk:"Aku memohon perlindungan dari kemurkaan-Mu dan dari azab api neraka."},
+ {no:3,t:"Semasa menyapu tangan ke muka",ms:"m/s 21",
+  ar:"بِسْمِ اللّٰهِ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيْمُ، اَللّٰهُمَّ أَذْهِبْ عَنِّي الْهَمَّ وَالْحَزَنَ",
+  rumi:"Bismillāhil-ladhī lā ilāha illā huwar-raḥmānur-raḥīm, Allāhumma adh-hib ‘annil-hamma wal-ḥazan.",
+  mk:"Dengan nama Allah yang tidak ada Tuhan melainkan Dia, yang Maha Pemurah lagi Maha Mengasihani. Ya Allah Tuhan kami, hapuskanlah daripadaku kesusahan dan (perkara-perkara yang mendatangkan) dukacita."},
+ {no:4,t:"Semasa masih duduk tahiyat akhir (al-Isra’ 111)",ms:"m/s 22",
+  ar:"اَلْحَمْدُ لِلّٰهِ الَّذِيْ لَمْ يَتَّخِذْ وَلَدًا وَلَمْ يَكُنْ لَهُ شَرِيْكٌ فِي الْمُلْكِ وَلَمْ يَكُنْ لَهُ وَلِيٌّ مِنَ الذُّلِّ وَكَبِّرْهُ تَكْبِيْرًا",
+  rumi:"Alḥamdu lillāhil-ladhī lam yattakhidh waladan wa lam yakul lahū sharīkun fil-mulki wa lam yakul lahū waliyyum minadh-dhulli wa kabbirhu takbīrā.",
+  mk:"Segala puji tertentu bagi Allah, yang tiada mempunyai anak, dan tiada bagi-Nya sekutu dalam urusan kerajaan-Nya, dan tiada bagi-Nya penolong disebabkan sesuatu kelemahan-Nya; dan hendaklah engkau membesarkan serta memuliakan-Nya dengan bersungguh-sungguh!"}
+]},
+{id:"wirid-2",tajuk:"Istighfar, tahlil dan doa",sub:"Bacaan 5–8 · m/s 22–23",parts:[
+ {no:5,t:"Istighfar",ms:"m/s 22",nota:"3 kali atau lebih",kira:3,
+  ar:"أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ",
+  rumi:"Astaghfirullāhal-‘aẓīmal-ladhī lā ilāha illā huwal-ḥayyul-qayyūmu wa atūbu ilayh.",
+  mk:"Aku memohon ampun kepada Allah yang Maha Besar, tiada Tuhan melainkan Dia, yang Hidup lagi sentiasa berkuasa, dan aku bertaubat kepada-Nya."},
+ {no:6,t:"Tahlil: Lā ilāha illallāhu waḥdah",ms:"m/s 22–23",nota:"10 kali selepas Maghrib dan Subuh · 3 kali selepas solat lain",kira:10,
+  ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِيْ وَيُمِيْتُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ",
+  rumi:"Lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, yuḥyī wa yumīt, wa huwa ‘alā kulli shay’in qadīr.",
+  mk:"Tiada Tuhan yang disembah dengan sebenarnya melainkan Allah, tiada sekutu bagi-Nya, bagi Allah seluruh kekuasaan dan untuk Allah segala kepujian, Dia menghidupkan dan mematikan, Dialah amat berkuasa atas segala sesuatu."},
+ {no:7,t:"Mohon dijauhkan dari neraka",ms:"m/s 23",nota:"Ubah keadaan duduk; imam berpaling menghadap makmum di sebelah kanan · 3 atau 7 kali",kira:7,
+  ar:"اَللّٰهُمَّ أَجِرْنَا مِنَ النَّارِ",
+  rumi:"Allāhumma ajirnā minan-nār.",
+  mk:"Ya Allah ya Tuhan kami, jauhkanlah kami daripada azab api neraka."},
+ {no:8,t:"Allāhumma antas-salām",ms:"m/s 23",
+  ar:"اَللّٰهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، وَإِلَيْكَ يَعُوْدُ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ، وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+  rumi:"Allāhumma antas-salām, wa minkas-salām, wa ilayka ya‘ūdus-salām, faḥayyinā rabbanā bis-salām, wa adkhilnal-jannata dāras-salām, tabārakta rabbanā wa ta‘ālayta yā dhal-jalāli wal-ikrām.",
+  mk:"Ya Allah, Engkaulah penyelamat sejahtera, daripada Engkaulah datangnya kesejahteraan, kepada Engkaulah kembalinya sejahtera itu, oleh yang demikian hidupkanlah kami dengan selamat sejahtera dan masukkan kami ke syurga, negara yang aman sejahtera, bertambah-tambah berkat-Mu ya Allah Tuhan kami dan Maha Tinggi, ya Allah Tuhan yang empunya segala kebesaran dan kemuliaan."}
+]},
+{id:"wirid-3",tajuk:"Ta‘awwuz, al-Fatihah dan Ayat Kursi",sub:"Bacaan 9–12 · m/s 24–26",parts:[
+ {no:9,t:"Ta‘awwuz",ms:"m/s 24",
+  ar:"أَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+  rumi:"A‘ūdhu billāhi minash-shayṭānir-rajīm.",
+  mk:"Aku memohon perlindungan kepada Allah dari syaitan yang direjam."},
+ Object.assign({no:10,t:"Surah al-Fatihah",ms:"m/s 24"},FATIHAH),
+ {no:11,t:"Wa ilāhukum ilāhun wāḥid (al-Baqarah 163)",ms:"m/s 25",
+  ar:"وَإِلٰهُكُمْ إِلٰهٌ وَاحِدٌ، لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيْمُ",
+  rumi:"Wa ilāhukum ilāhuw wāḥid, lā ilāha illā huwar-raḥmānur-raḥīm.",
+  mk:"Tuhan kamu ialah Tuhan yang Esa, tiada Tuhan yang sebenarnya melainkan Dia, Tuhan yang Maha Pemurah lagi Maha Penyayang."},
+ {no:12,t:"Ayat Kursi (al-Baqarah 255)",ms:"m/s 25–26",
+  ar:"اَللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمٰوٰتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهٖ، يَعْلَمُ مَا بَيْنَ أَيْدِيْهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِنْ عِلْمِهٖ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْأَرْضَ، وَلَا يَئُوْدُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيْمُ ﴿٢٥٥﴾",
+  rumi:"Allāhu lā ilāha illā huwal-ḥayyul-qayyūm, lā ta’khudhuhū sinatuw wa lā nawm, lahū mā fis-samāwāti wa mā fil-arḍ, man dhal-ladhī yashfa‘u ‘indahū illā bi-idhnih, ya‘lamu mā bayna aydīhim wa mā khalfahum, wa lā yuḥīṭūna bishay’im min ‘ilmihī illā bimā shā’, wasi‘a kursiyyuhus-samāwāti wal-arḍ, wa lā ya’ūduhū ḥifẓuhumā, wa huwal-‘aliyyul-‘aẓīm.",
+  mk:"Allah, tiada Tuhan (yang berhak disembah) melainkan Dia, Yang Tetap Hidup, Yang Kekal selama-lamanya mentadbirkan (sekalian makhluk-Nya). Yang tidak mengantuk usahkan tidur. Yang memiliki segala yang ada di langit dan yang ada di bumi. Tiada sesiapa yang dapat memberi syafaat (pertolongan) di sisi-Nya melainkan dengan izin-Nya. Yang mengetahui apa yang ada di hadapan mereka dan apa yang ada di belakang mereka, sedang mereka tidak mengetahui sesuatu pun dari (kandungan) ilmu Allah melainkan apa yang Allah kehendaki (memberitahu kepadanya). Luasnya Kursi Allah (ilmu-Nya dan kekuasaan-Nya) meliputi langit dan bumi; dan tiadalah menjadi keberatan kepada Allah menjaga serta memelihara keduanya. Dan Dialah Yang Maha Tinggi (darjat kemuliaan-Nya), lagi Maha Besar (kekuasaan-Nya)."}
+]},
+{id:"wirid-4",tajuk:"Akhir al-Baqarah dan ayat Ali ‘Imran",sub:"Bacaan 13–18 · m/s 26–29",parts:[
+ {no:13,t:"Al-Baqarah ayat 284",ms:"m/s 26",
+  ar:"لِلّٰهِ مَا فِي السَّمٰوٰتِ وَمَا فِي الْأَرْضِ، وَإِنْ تُبْدُوْا مَا فِيْ أَنْفُسِكُمْ أَوْ تُخْفُوْهُ يُحَاسِبْكُمْ بِهِ اللّٰهُ، فَيَغْفِرُ لِمَنْ يَشَاءُ وَيُعَذِّبُ مَنْ يَشَاءُ، وَاللّٰهُ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ ﴿٢٨٤﴾",
+  rumi:"Lillāhi mā fis-samāwāti wa mā fil-arḍ, wa in tubdū mā fī anfusikum aw tukhfūhu yuḥāsibkum bihillāh, fayaghfiru limay yashā’u wa yu‘adhdhibu may yashā’, wallāhu ‘alā kulli shay’in qadīr.",
+  mk:"Segala yang ada di langit dan yang ada di bumi adalah kepunyaan Allah. Dan jika kamu melahirkan apa yang ada di dalam hati kamu atau kamu sembunyikannya, nescaya Allah akan menghitung dan menyatakannya kepada kamu. Kemudian Ia mengampunkan bagi sesiapa yang dikehendaki-Nya dan menyeksa sesiapa yang dikehendaki-Nya (menurut undang-undang peraturan-Nya). Dan (ingatlah), Allah Maha Kuasa atas tiap-tiap sesuatu."},
+ {no:14,t:"Al-Baqarah ayat 285",ms:"m/s 26–27",
+  ar:"آمَنَ الرَّسُوْلُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهٖ وَالْمُؤْمِنُوْنَ، كُلٌّ آمَنَ بِاللّٰهِ وَمَلٰٓئِكَتِهٖ وَكُتُبِهٖ وَرُسُلِهٖ، لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهٖ، وَقَالُوْا سَمِعْنَا وَأَطَعْنَا، غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيْرُ ﴿٢٨٥﴾",
+  rumi:"Āmanar-rasūlu bimā unzila ilayhi mir rabbihī wal-mu’minūn, kullun āmana billāhi wa malā’ikatihī wa kutubihī wa rusulih, lā nufarriqu bayna aḥadim mir rusulih, wa qālū sami‘nā wa aṭa‘nā, ghufrānaka rabbanā wa ilaykal-maṣīr.",
+  mk:"Rasulullah telah beriman kepada apa yang diturunkan kepadanya daripada Tuhannya, dan juga orang yang beriman; semuanya beriman kepada Allah, dan malaikat-malaikat-Nya, kitab-kitab-Nya dan rasul-rasul-Nya. (Mereka berkata) “Kami tidak membezakan antara seorang dengan yang lain dari rasul-rasul-Nya”. Mereka berkata lagi: “Kami dengar dan kami taat”. (Kami pohonkan) keampunan-Mu wahai Tuhan kami, dan kepada-Mu jualah tempat kembali."},
+ {no:15,t:"Al-Baqarah ayat 286",ms:"m/s 27–28",
+  ar:"لَا يُكَلِّفُ اللّٰهُ نَفْسًا إِلَّا وُسْعَهَا، لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ، رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِيْنَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِيْنَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖ، وَاعْفُ عَنَّا، وَاغْفِرْ لَنَا، وَارْحَمْنَا، أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِيْنَ ﴿٢٨٦﴾",
+  rumi:"Lā yukallifullāhu nafsan illā wus‘ahā, lahā mā kasabat wa ‘alayhā mak-tasabat, rabbanā lā tu’ākhidhnā in nasīnā aw akhṭa’nā, rabbanā wa lā taḥmil ‘alaynā iṣran kamā ḥamaltahū ‘alal-ladhīna min qablinā, rabbanā wa lā tuḥammilnā mā lā ṭāqata lanā bih, wa‘fu ‘annā, waghfir lanā, warḥamnā, anta mawlānā fanṣurnā ‘alal-qawmil-kāfirīn.",
+  mk:"Allah tidak memberati seseorang melainkan apa yang terdaya olehnya. Ia mendapat pahala kebaikan apa yang diusahakannya, dan ia juga menanggung dosa kejahatan yang diusahakannya. (Mereka berdoa dengan berkata): “Wahai Tuhan kami! Janganlah Engkau mengirakan kami salah jika kami lupa atau tersalah. Wahai Tuhan kami! Janganlah bebankan kami dengan bebanan yang berat sebagaimana Engkau telah bebankan orang-orang terdahulu daripada kami. Wahai Tuhan kami! Janganlah Engkau pikulkan kepada kami apa yang tidak terdaya kami memikulnya. Dan maaflah kesalahan kami serta ampunkanlah dosa kami dan berilah rahmat kepada kami. Engkaulah Penolong kami; oleh itu, tolonglah kami untuk mencapai kemenangan terhadap kaum-kaum yang kafir”."},
+ {no:16,t:"Ali ‘Imran ayat 18",ms:"m/s 28",
+  ar:"شَهِدَ اللّٰهُ أَنَّهُ لَا إِلٰهَ إِلَّا هُوَ وَالْمَلٰٓئِكَةُ وَأُولُو الْعِلْمِ قَآئِمًا بِالْقِسْطِ، لَا إِلٰهَ إِلَّا هُوَ الْعَزِيْزُ الْحَكِيْمُ ﴿١٨﴾",
+  rumi:"Shahidallāhu annahū lā ilāha illā huwa wal-malā’ikatu wa ulul-‘ilmi qā’imam bil-qisṭ, lā ilāha illā huwal-‘azīzul-ḥakīm.",
+  mk:"Allah menerangkan (kepada sekalian makhluk-Nya dengan dalil-dalil dan bukti), bahawasanya tiada Tuhan (yang berhak disembah) melainkan Dia, Yang sentiasa mentadbir (seluruh alam) dengan keadilan, dan malaikat-malaikat serta orang-orang yang berilmu (mengakui dan menegaskan juga yang demikian); tiada Tuhan (yang berhak disembah) melainkan Dia; Yang Maha Kuasa, lagi Maha Bijaksana."},
+ {no:17,t:"Ali ‘Imran ayat 19 (awal ayat)",ms:"m/s 28",
+  ar:"إِنَّ الدِّيْنَ عِنْدَ اللّٰهِ الْإِسْلَامُ",
+  rumi:"Innad-dīna ‘indallāhil-islām.",
+  mk:"Sesungguhnya agama (yang benar dan diredhai) di sisi Allah ialah Islam."},
+ {no:18,t:"Ali ‘Imran ayat 26–27",ms:"m/s 29",
+  ar:"قُلِ اللّٰهُمَّ مٰلِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ وَتُذِلُّ مَنْ تَشَاءُ، بِيَدِكَ الْخَيْرُ، إِنَّكَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ ﴿٢٦﴾ تُوْلِجُ اللَّيْلَ فِي النَّهَارِ وَتُوْلِجُ النَّهَارَ فِي اللَّيْلِ، وَتُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ وَتُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ، وَتَرْزُقُ مَنْ تَشَاءُ بِغَيْرِ حِسَابٍ ﴿٢٧﴾",
+  rumi:"Qulillāhumma mālikal-mulki tu’til-mulka man tashā’u wa tanzi‘ul-mulka mimman tashā’, wa tu‘izzu man tashā’u wa tudhillu man tashā’, biyadikal-khayr, innaka ‘alā kulli shay’in qadīr. Tūlijul-layla fin-nahāri wa tūlijun-nahāra fil-layl, wa tukhrijul-ḥayya minal-mayyiti wa tukhrijul-mayyita minal-ḥayy, wa tarzuqu man tashā’u bighayri ḥisāb.",
+  mk:"Katakanlah (wahai Muhammad): “Wahai Tuhan yang mempunyai kuasa pemerintahan! Engkaulah yang memberi kuasa pemerintahan kepada sesiapa yang Engkau kehendaki, dan Engkaulah yang mencabut kuasa pemerintahan dari sesiapa yang Engkau kehendaki. Engkaulah juga yang memuliakan sesiapa yang Engkau kehendaki, dan Engkaulah yang menghina sesiapa yang Engkau kehendaki. Di dalam kekuasaan Engkau sahaja adanya segala kebaikan. Sesungguhnya Engkau Maha Kuasa atas tiap-tiap sesuatu. Engkaulah (wahai Tuhan) yang memasukkan waktu malam ke dalam waktu siang, dan Engkaulah yang memasukkan waktu siang ke dalam waktu malam. Engkaulah juga yang mengeluarkan sesuatu yang hidup dari benda yang mati, dan Engkaulah yang mengeluarkan benda yang mati dari sesuatu yang hidup. Engkau jualah yang memberi rezeki kepada sesiapa yang Engkau kehendaki, dengan tiada hitungan hisabnya.”"}
+]},
+{id:"wirid-5",tajuk:"Surah-surah lazim",sub:"Bacaan 19–23 · m/s 30–32",parts:[
+ {no:19,t:"Surah al-Insyirah",ms:"m/s 30",bas:BAS,
+  ar:"أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ﴿١﴾ وَوَضَعْنَا عَنْكَ وِزْرَكَ ﴿٢﴾ الَّذِيْ أَنْقَضَ ظَهْرَكَ ﴿٣﴾ وَرَفَعْنَا لَكَ ذِكْرَكَ ﴿٤﴾ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٦﴾ فَإِذَا فَرَغْتَ فَانْصَبْ ﴿٧﴾ وَإِلٰى رَبِّكَ فَارْغَبْ ﴿٨﴾",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Alam nashraḥ laka ṣadrak. Wa waḍa‘nā ‘anka wizrak. Al-ladhī anqaḍa ẓahrak. Wa rafa‘nā laka dhikrak. Fa inna ma‘al-‘usri yusrā. Inna ma‘al-‘usri yusrā. Fa idhā faraghta fanṣab. Wa ilā rabbika farghab.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani; Bukankah Kami telah melapangkan dada kamu (wahai Muhammad serta mengisi dengan iman dan hidayat petunjuk) dan telah Kami ringankan daripadamu bebanan (menyiarkan Islam); yang memberati tanggunganmu (dengan memberikan berbagai kemudahan dalam melaksanakannya); dan Kami telah meninggikan bagimu sebutan namamu (dengan mengurniakan pangkat nabi dan berbagai kemuliaan); oleh itu maka (tetaplah kepercayaanmu bahawa) sesungguhnya tiap-tiap kesukaran ada disertai kemudahan; (sekali lagi ditegaskan) sesungguhnya tiap-tiap kesukaran ada disertai kemudahan, kemudian apabila engkau telah selesai (daripada sesuatu amal soleh) maka bersungguh-sungguhlah engkau berusaha (mengerjakan amal soleh yang lain) dan kepada Tuhanmu sahaja hendaklah engkau memohon (apa yang engkau gemar dan ingini)."},
+ {no:20,t:"Surah al-Ikhlas",ms:"m/s 31",nota:"1 atau 3 kali",kira:3,bas:BAS,
+  ar:"قُلْ هُوَ اللّٰهُ أَحَدٌ ﴿١﴾ اَللّٰهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Qul huwallāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa lam yūlad. Wa lam yakul lahū kufuwan aḥad.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani; katakanlah (wahai Muhammad): “Tuhanku ialah Allah yang Maha Esa; Allah yang menjadi tumpuan sekalian makhluk untuk memohon sebarang hajat; Ia tidak beranak dan tidak diperanakkan; dan tidak ada sesiapapun yang setara dengan-Nya.”"},
+ {no:21,t:"Surah al-Falaq",ms:"m/s 31–32",nota:"1 atau 3 kali",kira:3,bas:BAS,
+  ar:"قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Qul a‘ūdhu birabbil-falaq. Min sharri mā khalaq. Wa min sharri ghāsiqin idhā waqab. Wa min sharrin-naffāthāti fil-‘uqad. Wa min sharri ḥāsidin idhā ḥasad.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani; katakanlah (wahai Muhammad): “Aku berlindung kepada (Allah) Tuhan yang menciptakan sekalian makhluk; dari bencana makhluk-makhluk yang diciptakan-Nya; dan dari bahaya gelap apabila ia masuk; dan dari kejahatan makhluk-makhluk yang menghembus-hembus pada simpulan-simpulan dan ikatan-ikatan; dan dari kejahatan orang yang dengki apabila ia melakukan kedengkiannya.”"},
+ {no:22,t:"Surah an-Nas",ms:"m/s 32",nota:"1 atau 3 kali",kira:3,bas:BAS,
+  ar:"قُلْ أَعُوْذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Qul a‘ūdhu birabbin-nās. Malikin-nās. Ilāhin-nās. Min sharril-waswāsil-khannās. Al-ladhī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wan-nās.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani; katakanlah (wahai Muhammad): “Aku berlindung kepada (Allah) Pemelihara sekalian manusia; yang menguasai sekalian manusia; Tuhan yang berhak disembah oleh sekalian manusia; dari kejahatan pembisik, penghasut yang timbul tenggelam, yang melemparkan bisikan dan hasutannya ke dalam hati manusia, (iaitu pembisik dan penghasut) dari kalangan jin dan manusia.”"},
+ Object.assign({no:23,t:"Surah al-Fatihah sekali lagi",ms:"m/s 32",nota:"1 kali"},FATIHAH)
+]},
+{id:"wirid-6",tajuk:"Perlindungan dan tawakal",sub:"Bacaan 24–27 · m/s 33–34",parts:[
+ {no:24,t:"Bismillāhil-ladhī lā yaḍurru",ms:"m/s 33",nota:"3 kali",kira:3,
+  ar:"بِسْمِ اللّٰهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهٖ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ",
+  rumi:"Bismillāhil-ladhī lā yaḍurru ma‘asmihī shay’un fil-arḍi wa lā fis-samā’i wa huwas-samī‘ul-‘alīm.",
+  mk:"Dengan nama Allah yang dengan nama itu tidak menjadi mudarat sesuatu pun sama ada di langit atau di bumi, dan Dialah Allah yang Maha Mendengar lagi Maha Mengetahui."},
+ {no:25,t:"Ḥasbiyallāh",ms:"m/s 33",
+  ar:"حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ",
+  rumi:"Ḥasbiyallāhu lā ilāha illā huw, ‘alayhi tawakkaltu wa huwa rabbul-‘arshil-‘aẓīm.",
+  mk:"Penolongku ialah Allah, tiada Tuhan yang sebenar melainkan Dia, kepada-Nya jua aku berserah dan Dialah pemelihara Arasy yang besar itu."},
+ {no:26,t:"At-Taubah ayat 128–129",ms:"m/s 33–34",
+  ar:"لَقَدْ جَآءَكُمْ رَسُوْلٌ مِنْ أَنْفُسِكُمْ عَزِيْزٌ عَلَيْهِ مَا عَنِتُّمْ حَرِيْصٌ عَلَيْكُمْ بِالْمُؤْمِنِيْنَ رَءُوْفٌ رَحِيْمٌ ﴿١٢٨﴾ فَإِنْ تَوَلَّوْا فَقُلْ حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ ﴿١٢٩﴾",
+  rumi:"Laqad jā’akum rasūlum min anfusikum ‘azīzun ‘alayhi mā ‘anittum ḥarīṣun ‘alaykum bil-mu’minīna ra’ūfur raḥīm. Fa in tawallaw faqul ḥasbiyallāhu lā ilāha illā huw, ‘alayhi tawakkaltu wa huwa rabbul-‘arshil-‘aẓīm.",
+  mk:"Sesungguhnya telah datang kepada kamu seorang Rasul dari golongan kamu sendiri (iaitu Nabi Muhammad), yang menjadi sangat keberatan kepadanya sebarang kesusahan yang ditanggung oleh kamu, yang sangat tamakkan (inginkan) kebaikan bagi kamu, (dan) ia pula menumpahkan perasaan belas serta kasih sayangnya kepada orang-orang yang beriman. Kemudian jika sekiranya mereka berpaling (ingkar), maka katakanlah (wahai Muhammad): “Cukuplah bagiku Allah (yang menolong dan memeliharaku), tiada Tuhan (yang berhak disembah) melainkan Dia, kepada-Nya aku berserah diri, dan Dialah yang mempunyai Arasy yang besar.”"},
+ {no:27,t:"Ilāhī yā rabbī",ms:"m/s 34",nota:"1 kali",
+  ar:"إِلٰهِيْ يَا رَبِّيْ",
+  rumi:"Ilāhī yā rabbī.",
+  mk:"Ya Allah, ya Tuhanku."}
+]},
+{id:"wirid-7",tajuk:"Tasbih, tahmid dan takbir",sub:"Bacaan 28–33 · m/s 34–35",parts:[
+ {no:28,t:"Tasbih",ms:"m/s 34",nota:"33 kali",kira:33,
+  ar:"سُبْحَانَ اللّٰهِ",rumi:"Subḥānallāh.",mk:"Maha Suci Allah."},
+ {no:29,t:"Subḥānallāhi wa biḥamdih",ms:"m/s 34",nota:"1 kali",
+  ar:"سُبْحَانَ اللّٰهِ وَبِحَمْدِهٖ دَائِمًا أَبَدًا",rumi:"Subḥānallāhi wa biḥamdihī dā’iman abadā.",
+  mk:"Maha Suci Allah, aku bertasbih sambil memuji-muji, kekal sentiasa selama-lamanya."},
+ {no:30,t:"Tahmid",ms:"m/s 34–35",nota:"33 kali",kira:33,
+  ar:"اَلْحَمْدُ لِلّٰهِ",rumi:"Alḥamdu lillāh.",mk:"Segala kepujian untuk Allah."},
+ {no:31,t:"Alḥamdu lillāh ‘alā kulli ḥāl",ms:"m/s 35",nota:"1 kali",
+  ar:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ عَلٰى كُلِّ حَالٍ وَنِعْمَةٍ",rumi:"Alḥamdu lillāhi rabbil-‘ālamīna ‘alā kulli ḥālin wa ni‘mah.",
+  mk:"Segala kepujian untuk Allah, Tuhan pentadbir seluruh alam, atas mana-mana juga keadaan dan nikmat pengurniaan-Nya."},
+ {no:32,t:"Takbir",ms:"m/s 35",nota:"33 kali",kira:33,
+  ar:"اَللّٰهُ أَكْبَرُ",rumi:"Allāhu akbar.",mk:"Allah Maha Besar."},
+ {no:33,t:"Allāhu akbaru kabīrā",ms:"m/s 35",nota:"1 kali",
+  ar:"اَللّٰهُ أَكْبَرُ كَبِيْرًا، وَالْحَمْدُ لِلّٰهِ كَثِيْرًا، وَسُبْحَانَ اللّٰهِ بُكْرَةً وَأَصِيْلًا، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِيْ وَيُمِيْتُ، وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ",
+  rumi:"Allāhu akbaru kabīrā, wal-ḥamdu lillāhi kathīrā, wa subḥānallāhi bukratan wa aṣīlā, lā ilāha illallāhu waḥdahū lā sharīka lah, lahul-mulku wa lahul-ḥamd, yuḥyī wa yumīt, wa huwa ‘alā kulli shay’in qadīr, wa lā ḥawla wa lā quwwata illā billāhil-‘aliyyil-‘aẓīm.",
+  mk:"Allah Maha Besar, sungguh Maha Besar, segala puji untuk Allah sebanyak-banyaknya, Maha Suci Allah pagi dan petang, tiada Tuhan yang disembah sebenar-benarnya melainkan Allah dengan ketunggalan-Nya, tiada sekutu bagi-Nya, untuk Allah segala kerajaan dan bagi-Nya segala kepujian, Dia yang menghidupkan dan yang mematikan, dan Dialah Allah yang berkuasa atas segala sesuatu, tiada daya dan tidak upaya melainkan dengan pertolongan Allah, Tuhan yang Maha Tinggi lagi Maha Besar."}
+]},
+{id:"wirid-8",tajuk:"Istighfar, taubat dan tahlil",sub:"Bacaan 34–37 · m/s 36–37",parts:[
+ {no:34,t:"Istighfar dan taubat",ms:"m/s 36",nota:"Istighfar 3 kali, kemudian lafaz taubat",kira:3,lbl:"Istighfar (3 kali)",
+  ar:"أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ",
+  alt:[{l:"Kemudian lafaz taubat",ar:"تُبْنَا إِلَى اللّٰهِ، وَرَجَعْنَا إِلَى اللّٰهِ، وَنَدِمْنَا عَلٰى مَا فَعَلْنَاهُ، وَعَزَمْنَا عَلٰى أَنْ لَا نَعُوْدَ لِذَنْبٍ أَبَدًا"}],
+  rumi:"Astaghfirullāhal-‘aẓīm (3×). Tubnā ilallāh, wa raja‘nā ilallāh, wa nadimnā ‘alā mā fa‘alnāh, wa ‘azamnā ‘alā allā na‘ūda lidhambin abadā.",
+  mk:"Kami memohon ampun kepada Allah yang Maha Besar. Kami telah taubat kepada Allah; kami telah kembali kepada Allah; kami telah menyesal atas apa yang kami lakukan; dan kami berazam tidak akan buat sebarang dosa lagi selama-lamanya."},
+ {no:35,t:"Yā Laṭīf yā Kāfī",ms:"m/s 36",nota:"Baris pertama 2 kali, baris kedua 1 kali",lbl:"2 kali",
+  ar:"يَا لَطِيْفُ يَا كَافِيْ يَا حَفِيْظُ يَا شَافِيْ",
+  alt:[{l:"Kemudian 1 kali",ar:"يَا لَطِيْفُ يَا وَافِيْ يَا كَرِيْمُ أَنْتَ اللّٰهُ"}],
+  rumi:"Yā Laṭīfu yā Kāfī yā Ḥafīẓu yā Shāfī (2×). Yā Laṭīfu yā Wāfī yā Karīmu antallāh.",
+  mk:"Ya Allah Yang Maha Lembut, Maha Mencukupi, Maha Memelihara dan Maha Penyembuh. Ya yang Maha Lembut, Maha Menyempurna, Maha Pemurah, ya Allah Tuhan kami."},
+ {no:36,t:"Tahlil",ms:"m/s 36",nota:"33 atau 100 kali",kira:100,
+  ar:"لَا إِلٰهَ إِلَّا اللّٰهُ",rumi:"Lā ilāha illallāh.",mk:"Tiada Tuhan melainkan Allah."},
+ {no:37,t:"Kalimah tauhid dan penutup",ms:"m/s 37",
+  ar:"لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُوْلُ اللّٰهِ، كَلِمَةُ حَقٍّ عَلَيْهَا نَحْيَا وَعَلَيْهَا نَمُوْتُ وَبِهَا نُبْعَثُ إِنْ شَاءَ اللّٰهُ تَعَالٰى مِنَ الْآمِنِيْنَ وَكَرَمِهٖ",
+  alt:[{l:"",ar:"إِنَّ الَّذِيْنَ آمَنُوْا وَعَمِلُوا الصّٰلِحٰتِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُوْنَ"}],
+  rumi:"Lā ilāha illallāhu Muḥammadur rasūlullāh, kalimatu ḥaqqin ‘alayhā naḥyā wa ‘alayhā namūtu wa bihā nub‘athu in shā’allāhu ta‘ālā minal-āminīna wa karamih. Innal-ladhīna āmanū wa ‘amiluṣ-ṣāliḥāti lā khawfun ‘alayhim wa lā hum yaḥzanūn.",
+  mk:"Tiada Tuhan yang disembah melainkan Allah, Nabi Muhammad Pesuruh Allah. Kalimah yang sebenar, di atasnya kami hidup, di atasnya kami mati dan dengannya kami dibangkitkan, insya-Allah. Bahawasanya orang-orang yang beriman dan mengerjakan amalan-amalan baik tidak ada ketakutan atas mereka itu dan tidak pula mereka susah hati."}
+]}
+];
+
+const DOA=[
+{id:"doa-1",tajuk:"Doa 1",sub:"Doa selepas sembahyang fardhu · m/s 41–49",penutup:"Āmīn — Al-Fātiḥah",parts:[
+ {t:"Pujian kepada Allah",ms:"m/s 41",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، حَمْدًا يُوَافِيْ نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ، يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِيْ لِجَلَالِ وَجْهِكَ الْكَرِيْمِ وَعَظِيْمِ سُلْطَانِكَ",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Alḥamdu lillāhi rabbil-‘ālamīn, ḥamdan yuwāfī ni‘amahu wa yukāfi’u mazīdah. Yā rabbanā lakal-ḥamdu kamā yanbaghī lijalāli wajhikal-karīmi wa ‘aẓīmi sulṭānik.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani; segala puji-pujian bagi Allah, Tuhan semesta alam; sebagai puji yang menyamai sekalian nikmat-nikmatnya dan menandingi keutamaannya; wahai Tuhan, bagi Engkau puji-pujian sebagaimana yang sepatut dengan kemuliaan zat Engkau dan kebesaran kerajaan Engkau."},
+ {t:"Selawat ke atas Nabi",ms:"m/s 41",
+  ar:"اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلٰى سَيِّدِنَا مُحَمَّدِنِ النَّبِيِّ الْأُمِّيِّ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ أَجْمَعِيْنَ",
+  rumi:"Allāhumma ṣalli wa sallim ‘alā sayyidinā Muḥammadinin-nabiyyil-ummiyyi wa ‘alā ālihī wa ṣaḥbihī ajma‘īn.",
+  mk:"Wahai Tuhanku, berilah rahmat dan kesejahteraan ke atas penghulu kami Nabi Muhammad s.a.w. yang ummi, dan atas keluarganya dan sekalian sahabat-sahabatnya."},
+ {t:"Penerimaan solat",ms:"m/s 42",
+  ar:"اَللّٰهُمَّ تَقَبَّلْ مِنَّا صَلَاتَنَا تَامَّةً، وَاغْفِرْ لَنَا ذُنُوْبَنَا عَامَّةً، وَلَا تُعَذِّبْنَا يَوْمَ الْقِيَامَةِ، إِنَّكَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ",
+  rumi:"Allāhumma taqabbal minnā ṣalātanā tāmmah, waghfir lanā dhunūbanā ‘āmmah, wa lā tu‘adhdhibnā yawmal-qiyāmah, innaka ‘alā kulli shay’in qadīr.",
+  mk:"Wahai Tuhanku, terimalah daripada kami akan sembahyang kami dengan sempurnanya dan ampunilah kami segala dosa kami semuanya dan jangan Engkau azabkan kami di hari akhirat, bahawasanya Engkau atas tiap-tiap sesuatu amat berkuasa."},
+ {t:"Mohon kesejahteraan",ms:"m/s 42",
+  ar:"اَللّٰهُمَّ سَلِّمْنَا، وَسَلِّمْ دِيْنَنَا، وَسَلِّمْ إِيْمَانَنَا، وَسَلِّمْ تَوْحِيْدَنَا، وَسَلِّمْ مَعْرِفَتَنَا، وَسَلِّمْ أَرْوَاحَنَا، وَسَلِّمْ أَجْسَادَنَا، وَسَلِّمْ أَرْزَاقَنَا، وَسَلِّمْ إِخْوَانَنَا مِنَ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ، الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ",
+  rumi:"Allāhumma sallimnā, wa sallim dīnanā, wa sallim īmānanā, wa sallim tawḥīdanā, wa sallim ma‘rifatanā, wa sallim arwāḥanā, wa sallim ajsādanā, wa sallim arzāqanā, wa sallim ikhwānanā minal-muslimīna wal-muslimāti wal-mu’minīna wal-mu’mināt, al-aḥyā’i minhum wal-amwāt.",
+  mk:"Wahai Tuhan kami, sejahterakanlah kami dan sejahterakanlah agama kami, dan sejahterakanlah iman kami dan sejahterakanlah tauhid kami, (dan sejahterakanlah makrifat kami,) dan sejahterakanlah roh kami dan sejahterakanlah segala tubuh kami, dan sejahterakanlah segala rezeki kami dan sejahterakanlah sekalian saudara kami daripada sekalian muslim lelaki dan perempuan dan sekalian mukmin lelaki dan perempuan yang hidup dan yang sudah mati."},
+ {t:"Hidup dan mati beriman",ms:"m/s 42–43",
+  ar:"اَللّٰهُمَّ أَحْيِنَا بِالْإِيْمَانِ، وَأَمِتْنَا بِالْإِيْمَانِ، وَاحْشُرْنَا بِالْإِيْمَانِ، وَأَدْخِلْنَا الْجَنَّةَ مَعَ الْإِيْمَانِ",
+  rumi:"Allāhumma aḥyinā bil-īmān, wa amitnā bil-īmān, waḥshurnā bil-īmān, wa adkhilnal-jannata ma‘al-īmān.",
+  mk:"Wahai Tuhan kami, hidupkan kami dengan beriman dan matikan kami dengan beriman dan himpunkan kami dengan iman dan masukkan kami ke dalam syurga beserta iman."},
+ {t:"Kemudahan urusan",ms:"m/s 43",
+  ar:"اَللّٰهُمَّ الْطُفْ بِنَا فِيْ تَيْسِيْرِ كُلِّ عَسِيْرٍ، فَإِنَّ تَيْسِيْرَ كُلِّ عَسِيْرٍ عَلَيْكَ يَسِيْرٌ. اَللّٰهُمَّ يَسِّرْ لَنَا أُمُوْرَنَا مَعَ الرَّاحَةِ لِقُلُوْبِنَا وَأَبْدَانِنَا، وَالسَّلَامَةِ وَالْعَافِيَةِ فِيْ دِيْنِنَا وَدُنْيَانَا",
+  rumi:"Allāhummalṭuf binā fī taysīri kulli ‘asīr, fa inna taysīra kulli ‘asīrin ‘alayka yasīr. Allāhumma yassir lanā umūranā ma‘ar-rāḥati liqulūbinā wa abdāninā, was-salāmati wal-‘āfiyati fī dīninā wa dunyānā.",
+  mk:"Wahai Tuhan kami, lemah lembutkanlah kami pada memudahkan tiap-tiap pekerjaan yang payah, maka bahawasanya memudahkan tiap-tiap yang payah itu atas Engkau amat mudah; wahai Tuhan kami, mudahkanlah sekalian kerja kami beserta kesenangan bagi hati kami dan badan kami serta kesejahteraan dan afiat pada agama dan dunia kami."},
+ {t:"Rabbana (ayat al-Quran)",ms:"m/s 43–44",
+  ar:"رَبَّنَا إِنَّنَا سَمِعْنَا مُنَادِيًا يُنَادِيْ لِلْإِيْمَانِ أَنْ آمِنُوْا بِرَبِّكُمْ فَآمَنَّا، رَبَّنَا فَاغْفِرْ لَنَا ذُنُوْبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ، رَبَّنَا وَآتِنَا مَا وَعَدْتَنَا عَلٰى رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ الْقِيَامَةِ، إِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ ۝ رَبَّنَا عَلَيْكَ تَوَكَّلْنَا وَإِلَيْكَ أَنَبْنَا وَإِلَيْكَ الْمَصِيْرُ ۝ رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِيْنَ سَبَقُوْنَا بِالْإِيْمَانِ، وَلَا تَجْعَلْ فِيْ قُلُوْبِنَا غِلًّا لِلَّذِيْنَ آمَنُوْا، رَبَّنَا إِنَّكَ رَءُوْفٌ رَحِيْمٌ",
+  rumi:"Rabbanā innanā sami‘nā munādiyan yunādī lil-īmāni an āminū birabbikum fa āmannā, rabbanā faghfir lanā dhunūbanā wa kaffir ‘annā sayyi’ātinā wa tawaffanā ma‘al-abrār, rabbanā wa ātinā mā wa‘attanā ‘alā rusulika wa lā tukhzinā yawmal-qiyāmah, innaka lā tukhliful-mī‘ād. Rabbanā ‘alayka tawakkalnā wa ilayka anabnā wa ilaykal-maṣīr. Rabbanaghfir lanā wa li-ikhwāninal-ladhīna sabaqūnā bil-īmān, wa lā taj‘al fī qulūbinā ghillal lil-ladhīna āmanū, rabbanā innaka ra’ūfur raḥīm.",
+  mk:"Wahai Tuhan, kami telah mendengar penyeru-penyeru supaya beriman; maka kami telah percaya, oleh itu ampunilah dosa-dosa kami, hapuskanlah kesalahan-kesalahan kami, matikan kami bersama orang-orang yang baik-baik. Wahai Tuhan, berilah apa yang telah Engkau janjikan melalui Rasul-Rasul Engkau dan janganlah Engkau hinakan kami di hari kiamat, sesungguhnya Engkau tidak memungkiri janji. Wahai Tuhan kami, kepada Engkaulah sahaja kami berserah diri dan kepada Engkaulah kami rujuk bertaubat serta kepada Engkau jualah tempat kembali. Wahai Tuhan kami, ampunkanlah bagi kami dan bagi saudara-saudara kami yang mendahului kami dalam iman, dan janganlah Engkau jadikan dalam hati kami perasaan hasad dan dendam terhadap orang yang beriman. Wahai Tuhan kami, sesungguhnya Engkau amat melimpah belas kasihan dan Maha Mengasihani."},
+ {t:"Keselamatan dunia akhirat",ms:"m/s 44–45",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ سَلَامَةً فِي الدِّيْنِ، وَعَافِيَةً فِي الْجَسَدِ، وَزِيَادَةً فِي الْعِلْمِ، وَبَرَكَةً فِي الرِّزْقِ، وَتَوْبَةً قَبْلَ الْمَوْتِ، وَرَحْمَةً عِنْدَ الْمَوْتِ، وَمَغْفِرَةً بَعْدَ الْمَوْتِ. اَللّٰهُمَّ هَوِّنْ عَلَيْنَا فِيْ سَكَرَاتِ الْمَوْتِ، وَالنَّجَاةَ مِنَ النَّارِ، وَالْعَفْوَ عِنْدَ الْحِسَابِ",
+  rumi:"Allāhumma innā nas’aluka salāmatan fid-dīn, wa ‘āfiyatan fil-jasad, wa ziyādatan fil-‘ilm, wa barakatan fir-rizq, wa tawbatan qablal-mawt, wa raḥmatan ‘indal-mawt, wa maghfiratan ba‘dal-mawt. Allāhumma hawwin ‘alaynā fī sakarātil-mawt, wan-najāta minan-nār, wal-‘afwa ‘indal-ḥisāb.",
+  mk:"Ya Allah Tuhan kami, sesungguhnya kami memohon kepada-Mu keselamatan dari segi agama dan kesihatan pada jasad, pertambahan ilmu pengetahuan, keberkatan rezeki, taubat sebelum mati, rahmat ketika mati, keampunan setelah mati; ya Allah ringankanlah ke atas kami semasa mabuk mati, lepaskanlah kami dari api neraka dan kemaafan ketika dilaksanakan perhitungan."},
+ {t:"Selawat Tunjina",ms:"m/s 45",
+  ar:"اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلٰى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِيْنَا بِهَا مِنْ جَمِيْعِ الْأَهْوَالِ وَالْآفَاتِ، وَتَقْضِيْ لَنَا بِهَا مِنْ جَمِيْعِ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيْعِ السَّيِّئَاتِ، وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيْعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ. سُبْحَانَكَ لَا نُحْصِيْ ثَنَاءً عَلَيْكَ كَمَا أَثْنَيْتَ عَلٰى نَفْسِكَ، فَلَكَ الْحَمْدُ حَتّٰى تَرْضٰى، وَلَكَ الْحَمْدُ إِذَا رَضِيْتَ، وَلَكَ الْحَمْدُ بَعْدَ الرِّضٰى",
+  rumi:"Allāhumma ṣalli wa sallim ‘alā sayyidinā Muḥammadin ṣalātan tunjīnā bihā min jamī‘il-ahwāli wal-āfāt, wa taqḍī lanā bihā min jamī‘il-ḥājāt, wa tuṭahhirunā bihā min jamī‘is-sayyi’āt, wa tarfa‘unā bihā ‘indaka a‘lad-darajāt, wa tuballighunā bihā aqṣal-ghāyāti min jamī‘il-khayrāti fil-ḥayāti wa ba‘dal-mamāt. Subḥānaka lā nuḥṣī thanā’an ‘alayka kamā athnayta ‘alā nafsik, falakal-ḥamdu ḥattā tarḍā, wa lakal-ḥamdu idhā raḍīta, wa lakal-ḥamdu ba‘dar-riḍā.",
+  mk:"Ya Allah, limpahkanlah selawat dan salam atas penghulu kami Muhammad s.a.w. semoga dengan berkat selawat itu Engkau lepaskan kami dari segala bencana dan musibat, Engkau tunaikan segala hajat kami, Engkau bersihkan kami dari segala kejahatan dan Engkau tingkatkan darjat kami setinggi-tinggi darjat, Engkau sampaikan tujuan kami dalam hidup kami dan sesudah mati kami. Maha Suci Engkau, kami tidak akan dapat menghitung puji-pujian kepada-Mu sebagaimana Engkau memuji zat-Mu sendiri. Maka bagi-Mu segala puji-pujian hingga Engkau redha, dan bagi-Mu segala pujian apabila Engkau telah redha, dan bagi-Mu segala pujian selepas keredhaan."},
+ {t:"Keampunan ibu bapa dan umat",ms:"m/s 46",
+  ar:"اَللّٰهُمَّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا. اَللّٰهُمَّ اغْفِرْ لِلْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ، وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ، الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ",
+  rumi:"Allāhummaghfir lī wa liwālidayya warḥamhumā kamā rabbayānī ṣaghīrā. Allāhummaghfir lil-muslimīna wal-muslimāt, wal-mu’minīna wal-mu’mināt, al-aḥyā’i minhum wal-amwāt.",
+  mk:"Ya Tuhan kami, ampunilah segala dosaku dan dosa dua ibu bapaku serta kasihanilah ibu dan bapaku sebagaimana mereka mengasihaniku pada masa masih kecil. Ya Allah, ampunkan segala dosa kaum muslimin dan muslimat, mukminin dan mukminat sama ada yang hidup atau yang mati."},
+ {t:"Husnul khatimah",ms:"m/s 46",
+  ar:"اَللّٰهُمَّ اخْتِمْ لَنَا بِحُسْنِ الْخَاتِمَةِ، وَلَا تَخْتِمْ عَلَيْنَا يَا اللّٰهُ بِسُوْءِ الْخَاتِمَةِ",
+  rumi:"Allāhummakhtim lanā biḥusnil-khātimah, wa lā takhtim ‘alaynā yā Allāhu bisū’il-khātimah.",
+  mk:"Ya Allah, akhirkanlah umur kami dengan kesudahan yang baik dan janganlah kiranya Tuhan akhirkan umur kami dengan kesudahan yang tidak baik."},
+ {t:"Teguhkan hati",ms:"m/s 46",
+  ar:"رَبَّنَا لَا تُزِغْ قُلُوْبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً، إِنَّكَ أَنْتَ الْوَهَّابُ",
+  rumi:"Rabbanā lā tuzigh qulūbanā ba‘da idh hadaytanā wa hab lanā mil ladunka raḥmah, innaka antal-wahhāb.",
+  mk:"Ya Allah ya Tuhan kami, janganlah kiranya Tuhan pesongkan hati-hati kami sesudah Engkau kurniakan kepada kami petunjuk; anugerahlah kepada kami akan rahmat kerana sesungguhnya Engkau Tuhan Maha Pengurnia."},
+ {t:"Zikir, syukur dan ibadah",ms:"m/s 47",nota:"Baca 1 atau 3 kali",
+  ar:"اَللّٰهُمَّ أَعِنِّيْ عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+  rumi:"Allāhumma a‘innī ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik.",
+  mk:"Ya Allah, bantulah akan daku supaya dapat selalu menyebut nama-Mu, mengingati nama-Mu, bersyukur kepada-Mu dan membaguskan ibadatku terhadap-Mu."},
+ {t:"Rabbana la tu’akhidzna",ms:"m/s 47",
+  ar:"رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِيْنَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِيْنَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهٖ، وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا، أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِيْنَ",
+  rumi:"Rabbanā lā tu’ākhidhnā in nasīnā aw akhṭa’nā, rabbanā wa lā taḥmil ‘alaynā iṣran kamā ḥamaltahū ‘alal-ladhīna min qablinā, rabbanā wa lā tuḥammilnā mā lā ṭāqata lanā bih, wa‘fu ‘annā waghfir lanā warḥamnā, anta mawlānā fanṣurnā ‘alal-qawmil-kāfirīn.",
+  mk:"Wahai Tuhan kami, janganlah mengambil kira kesalahan kami jika terlupa atau tersalah. Wahai Tuhan kami, janganlah pikulkan kami bebanan yang berat sebagaimana Engkau pikulkan kepada mereka yang sebelum kami. Wahai Tuhan kami, janganlah Engkau bebankan kami apa-apa yang tak terdaya kami menanggungnya. Maafkanlah kami, ampunkanlah kami, rahmatilah kami. Engkaulah pemelihara kami, dan sokonglah kami menghadapi kaum yang kafir."},
+ {t:"Pasangan dan zuriat",ms:"m/s 47–48",
+  ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِيْنَ إِمَامًا",
+  rumi:"Rabbanā hab lanā min azwājinā wa dhurriyyātinā qurrata a‘yun, waj‘alnā lil-muttaqīna imāmā.",
+  mk:"Wahai Tuhan kami, berilah kami beroleh dari isteri-isteri dan zuriat keturunan kami perkara-perkara yang menyukakan hati melihatnya, dan jadikanlah kami imam (ikutan) bagi orang-orang yang (mahu) bertakwa."},
+ {t:"Syukur dan zuriat soleh",ms:"m/s 48",
+  ar:"رَبِّ أَوْزِعْنِيْ أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِيْ أَنْعَمْتَ عَلَيَّ وَعَلٰى وَالِدَيَّ، وَأَنْ أَعْمَلَ صَالِحًا تَرْضٰىهُ، وَأَصْلِحْ لِيْ فِيْ ذُرِّيَّتِيْ، إِنِّيْ تُبْتُ إِلَيْكَ وَإِنِّيْ مِنَ الْمُسْلِمِيْنَ",
+  rumi:"Rabbi awzi‘nī an ashkura ni‘matakal-latī an‘amta ‘alayya wa ‘alā wālidayya, wa an a‘mala ṣāliḥan tarḍāh, wa aṣliḥ lī fī dhurriyyatī, innī tubtu ilayka wa innī minal-muslimīn.",
+  mk:"Wahai Tuhanku! Ilhamkanlah daku supaya tetap bersyukur akan nikmat-nikmat-Mu yang Engkau kurniakan kepadaku dan kedua ibu bapaku; dan supaya aku tetap mengerjakan amal soleh yang Engkau redha. Dan jadikanlah sifat-sifat kebaikan meresap masuk ke dalam jiwa zuriat keturunanku. Sesungguhnya aku bertaubat kepada-Mu, dan sesungguhnya aku dari orang-orang Islam (yang tunduk patuh kepada-Mu)."},
+ {t:"Berlindung daripada kesusahan",ms:"m/s 48",
+  ar:"اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوْذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوْذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",
+  rumi:"Allāhumma innī a‘ūdhu bika minal-hammi wal-ḥazan, wa a‘ūdhu bika minal-‘ajzi wal-kasal, wa a‘ūdhu bika minal-jubni wal-bukhl, wa a‘ūdhu bika min ghalabatid-dayni wa qahrir-rijāl.",
+  mk:"Ya Allah, sesungguhnya kami berlindung kepada-Mu daripada keluh kesah dan dukacita, kami berlindung kepada-Mu daripada lemah dan malas, kami berlindung kepada-Mu daripada penakut dan kedekut, kami berlindung kepada-Mu daripada tekanan hutang dan kekerasan orang."},
+ {t:"Doa sapu jagat dan penutup",ms:"m/s 49",
+  ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ. سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَ، وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+  rumi:"Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adhāban-nār. Subḥāna rabbika rabbil-‘izzati ‘ammā yaṣifūn, wa salāmun ‘alal-mursalīn, wal-ḥamdu lillāhi rabbil-‘ālamīn.",
+  mk:"Wahai Tuhan kami, berikanlah kami kebajikan di dunia dan kebajikan di akhirat dan peliharalah kami daripada azab api neraka; Maha Suci Tuhanku, Tuhan kemuliaan, daripada barang yang dibayangkan oleh mereka itu, dan kesejahteraan itu atas sekalian Rasul, dan kepujian bagi Allah Tuhan sekalian alam."}
+]},
+{id:"doa-2",tajuk:"Doa 2",sub:"Doa-doa daripada hadis · m/s 49–53",parts:[
+ {t:"Pembukaan: pujian dan selawat",ms:"m/s 49",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، وَالصَّلَاةُ وَالسَّلَامُ عَلٰى أَشْرَفِ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ، وَعَلٰى اٰلِهٖ وَصَحْبِهٖ أَجْمَعِيْنَ",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Alḥamdu lillāhi rabbil-‘ālamīn, waṣ-ṣalātu was-salāmu ‘alā ashrafil-anbiyā’i wal-mursalīn, wa ‘alā ālihī wa ṣaḥbihī ajma‘īn.",
+  mk:"Dengan nama Allah Yang Maha Pemurah lagi Maha Mengasihani. Segala puji bagi Allah Tuhan Pemerintah Alam. Selawat dan salam ke atas semulia-mulia Nabi dan Rasul dan keluarganya dan sahabat handai keseluruhannya."},
+ {t:"Kemaafan dan afiat",ms:"m/s 50",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ الدَّائِمَةَ فِي الدِّيْنِ وَالدُّنْيَا وَالْآخِرَةِ",
+  rumi:"Allāhumma innā nas’alukal-‘afwa wal-‘āfiyatad-dā’imata fid-dīni wad-dunyā wal-ākhirah.",
+  mk:"Ya Allah, sesungguhnya kami memohon kepada-Mu kemaafan dan kesihatan yang kekal baik dalam perkara agama, dunia dan juga akhirat."},
+ {t:"Keampunan ibu bapa dan umat",ms:"m/s 50",
+  ar:"اَللّٰهُمَّ اغْفِرْ لَنَا ذُنُوْبَنَا وَلِوَالِدِيْنَا وَارْحَمْهُمْ كَمَا رَبَّوْنَا صِغَارًا، وَلِجَمِيْعِ الْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ وَالْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ، الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ",
+  rumi:"Allāhummaghfir lanā dhunūbanā wa liwālidīnā warḥamhum kamā rabbawnā ṣighārā, wa lijamī‘il-mu’minīna wal-mu’mināti wal-muslimīna wal-muslimāt, al-aḥyā’i minhum wal-amwāt, biraḥmatika yā arḥamar-rāḥimīn.",
+  mk:"Ya Allah, ampunkanlah dosa kami, dosa kedua ibu bapa kami. Rahmatilah mereka sebagaimana mereka memelihara kami sejak kecil. Begitu juga kesemua muslimin, muslimat, mukminin dan mukminat, baik yang hidup dan juga yang mati. Dengan rahmat-Mu jua ya Allah yang Maha Pengasih lagi Penyayang."},
+ {t:"Tambahan kurnia dan kesudahan baik",ms:"m/s 50–51",
+  ar:"اَللّٰهُمَّ زِدْنَا وَلَا تَنْقُصْنَا، وَأَكْرِمْنَا وَلَا تُهِنَّا، وَأَعْطِنَا وَلَا تَحْرِمْنَا، وَآثِرْنَا وَلَا تُؤْثِرْ عَلَيْنَا، وَأَرْضِنَا وَارْضَ عَنَّا ۝ اَللّٰهُمَّ أَعِنَّا عَلٰى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ ۝ اَللّٰهُمَّ أَحْسِنْ عَاقِبَتَنَا فِي الْأُمُوْرِ كُلِّهَا، وَأَجِرْنَا مِنْ خِزْيِ الدُّنْيَا وَعَذَابِ الْآخِرَةِ",
+  rumi:"Allāhumma zidnā wa lā tanquṣnā, wa akrimnā wa lā tuhinnā, wa a‘ṭinā wa lā taḥrimnā, wa āthirnā wa lā tu’thir ‘alaynā, wa arḍinā warḍa ‘annā. Allāhumma a‘innā ‘alā dhikrika wa shukrika wa ḥusni ‘ibādatik. Allāhumma aḥsin ‘āqibatanā fil-umūri kullihā, wa ajirnā min khizyid-dunyā wa ‘adhābil-ākhirah.",
+  mk:"Ya Allah, tambahilah kami (kurniaan dan pemberian-Mu) dan janganlah Engkau kurangkan, muliakanlah kami dan janganlah hina kami, berilah kami dan jangan menahan sesuatu kebaikan kepada kami. Lebihkanlah kami dan (jangan kalahkan kami daripada musuh kami), redhailah dan redhakanlah daripada kami. Ya Allah, tolonglah kami supaya senantiasa berzikir kepada-Mu, bersyukur terhadap-Mu, dan melakukan ibadat yang baik terhadap-Mu. Ya Allah, akhirilah kesudahan kami dengan kebaikan pada semua urusan, peliharalah kami daripada kehinaan di dunia dan daripada azab akhirat."},
+ {t:"Takut kepada Allah dan yakin",ms:"m/s 51–52",
+  ar:"اَللّٰهُمَّ اقْسِمْ لَنَا مِنْ خَشْيَتِكَ مَا تَحُوْلُ بِهٖ بَيْنَنَا وَبَيْنَ مَعَاصِيْكَ، وَمِنْ طَاعَتِكَ مَا تُبَلِّغُنَا بِهٖ جَنَّتَكَ، وَمِنَ الْيَقِيْنِ مَا تُهَوِّنُ بِهٖ عَلَيْنَا مَصَائِبَ الدُّنْيَا، وَمَتِّعْنَا بِأَسْمَاعِنَا وَأَبْصَارِنَا وَقُوَّتِنَا أَبَدًا مَا أَحْيَيْتَنَا، وَاجْعَلْهُ الْوَارِثَ مِنَّا، وَاجْعَلْ ثَأْرَنَا عَلٰى مَنْ ظَلَمَنَا، وَانْصُرْنَا عَلٰى مَنْ عَادَانَا، وَلَا تَجْعَلْ مُصِيْبَتَنَا فِيْ دِيْنِنَا، وَلَا تَجْعَلِ الدُّنْيَا أَكْبَرَ هَمِّنَا وَلَا مَبْلَغَ عِلْمِنَا، وَلَا تُسَلِّطْ عَلَيْنَا مَنْ لَا يَرْحَمُنَا",
+  rumi:"Allāhummaqsim lanā min khashyatika mā taḥūlu bihī baynanā wa bayna ma‘āṣīk, wa min ṭā‘atika mā tuballighunā bihī jannatak, wa minal-yaqīni mā tuhawwinu bihī ‘alaynā maṣā’ibad-dunyā, wa matti‘nā bi-asmā‘inā wa abṣārinā wa quwwatinā abadan mā aḥyaytanā, waj‘alhul-wāritha minnā, waj‘al tha’ranā ‘alā man ẓalamanā, wanṣurnā ‘alā man ‘ādānā, wa lā taj‘al muṣībatanā fī dīninā, wa lā taj‘alid-dunyā akbara hamminā wa lā mablagha ‘ilminā, wa lā tusalliṭ ‘alaynā man lā yarḥamunā.",
+  mk:"Ya Allah, berikanlah kepada kami perasaan takut dan gerun terhadap-Mu supaya dapat mendindingkan kami daripada melakukan maksiat terhadap-Mu. (Berikanlah kami) sifat ketaatan supaya dengan itu dapat menyampaikan kami ke dalam syurga-Mu. Berikanlah kami (keyakinan) sehingga kami dapat merasa mudah menerima musibat dunia ini. Manfaatkanlah pendengaran, penglihatan dan kekuatan kami selama mana Engkau hidupkan kami. Jadikanlah ini sebagai warisan daripada kami. Balasilah orang yang menzalimi kami. Tolonglah kami menentang orang yang memusuhi kami. Dan janganlah Engkau jadikan musibat terhadap agama kami. Dan janganlah Engkau jadikan dunia itu sebagai cita-cita kami yang utama dan jangan jadikan dunia ini sebagai matlamat ilmu kami. Janganlah Engkau kerasi kami kepada orang yang tidak mengasihani kami."},
+ {t:"Rahmat, keampunan dan syurga",ms:"m/s 52",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ مُوْجِبَاتِ رَحْمَتِكَ، وَعَزَائِمَ مَغْفِرَتِكَ، وَالسَّلَامَةَ مِنْ كُلِّ إِثْمٍ، وَالْغَنِيْمَةَ مِنْ كُلِّ بِرٍّ، وَالْفَوْزَ بِالْجَنَّةِ، وَالنَّجَاةَ مِنَ النَّارِ",
+  rumi:"Allāhumma innā nas’aluka mūjibāti raḥmatik, wa ‘azā’ima maghfiratik, was-salāmata min kulli ithm, wal-ghanīmata min kulli birr, wal-fawza bil-jannah, wan-najāta minan-nār.",
+  mk:"Ya Allah, kami memohon kepada-Mu perkara-perkara yang membawa rahmat-Mu (mengasihani kami) dan mendapat keampunan daripada-Mu, keselamatan daripada segala dosa, mengecapi daripada segala kebaikan, kejayaan untuk memasuki syurga dan kelepasan daripada api neraka."},
+ {t:"Dosa, dukacita, hutang dan hajat",ms:"m/s 52–53",
+  ar:"اَللّٰهُمَّ لَا تَدَعْ لَنَا ذَنْبًا إِلَّا غَفَرْتَهُ، وَلَا هَمًّا إِلَّا فَرَّجْتَهُ، وَلَا دَيْنًا إِلَّا قَضَيْتَهُ، وَلَا حَاجَةً مِنْ حَوَائِجِ الدُّنْيَا وَالْآخِرَةِ هِيَ لَكَ فِيْهَا رِضًا وَلَنَا فِيْهَا صَلَاحٌ إِلَّا قَضَيْتَهَا، يَا أَرْحَمَ الرَّاحِمِيْنَ",
+  rumi:"Allāhumma lā tada‘ lanā dhanban illā ghafartah, wa lā hamman illā farrajtah, wa lā daynan illā qaḍaytah, wa lā ḥājatan min ḥawā’ijid-dunyā wal-ākhirati hiya laka fīhā riḍan wa lanā fīhā ṣalāḥun illā qaḍaytahā, yā arḥamar-rāḥimīn.",
+  mk:"Ya Allah, janganlah Engkau tinggalkan kepada kami dosa melainkan Engkau ampunkan, ataupun dukacita melainkan Engkau lepaskan, atau hutang melainkan Engkau tunaikan, atau keperluan dunia dan akhirat yang Engkau redhai akannya melainkan Engkau tunaikan, wahai Tuhan yang Maha Pemurah lagi Maha Mengasihani."},
+ {t:"Penutup: selawat dan hamdalah",ms:"m/s 53",
+  ar:"وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ وَسَلَّمَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+  rumi:"Wa ṣallallāhu ‘alā sayyidinā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī wa sallam, wal-ḥamdu lillāhi rabbil-‘ālamīn.",
+  mk:"Selawat Allah dan salam-Nya kepada junjungan kita Nabi Muhammad s.a.w. dan ke atas keluarga dan sahabat handai kesemuanya. Segala puji untuk Allah Tuhan Pemerintah Seluruh Alam ini."}
+],sumber:{tajuk:"Catatan petikan daripada hadis (m/s 53)",senarai:[
+ "Diriwayatkan oleh at-Tirmizi dan al-Hakim daripada Umar bin al-Khattab r.a.",
+ "Diriwayatkan oleh al-Hakim daripada Abu Hurairah r.a.",
+ "Diriwayatkan oleh Ibnu Hibban daripada Busr bin Arta’ah r.a.",
+ "Diriwayatkan oleh al-Hakim daripada Ibnu Umar r.anhuma.",
+ "Diriwayatkan oleh at-Tabrani daripada Anas bin Malik."],
+ akhir:"Seafdal-afdal doa ialah yang dipetik daripada al-Quran al-Karim dan hadis Rasulullah s.a.w."}},
+{id:"doa-3",tajuk:"Doa 3",sub:"Doa ringkas selepas solat · m/s 54–55",parts:[
+ {t:"Pembukaan: pujian dan selawat",ms:"m/s 54",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ ۝ وَالصَّلَاةُ وَالسَّلَامُ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ أَجْمَعِيْنَ",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Alḥamdu lillāhi rabbil-‘ālamīn, waṣ-ṣalātu was-salāmu ‘alā sayyidinā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī ajma‘īn.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani. Segala puji bagi Allah Tuhan Pemelihara sekalian alam. Selawat dan salam atas Nabi Muhammad s.a.w. beserta keluarga dan sahabat sekalian."},
+ {t:"Keselamatan agama dan jasad",ms:"m/s 54",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ سَلَامَةً فِي الدِّيْنِ، وَعَافِيَةً فِي الْجَسَدِ، وَزِيَادَةً فِي الْعِلْمِ، وَبَرَكَةً فِي الرِّزْقِ، وَتَوْبَةً قَبْلَ الْمَوْتِ، وَرَحْمَةً عِنْدَ الْمَوْتِ، وَمَغْفِرَةً بَعْدَ الْمَوْتِ",
+  rumi:"Allāhumma innā nas’aluka salāmatan fid-dīn, wa ‘āfiyatan fil-jasad, wa ziyādatan fil-‘ilm, wa barakatan fir-rizq, wa tawbatan qablal-mawt, wa raḥmatan ‘indal-mawt, wa maghfiratan ba‘dal-mawt.",
+  mk:"Ya Allah, kami memohon kepada-Mu keselamatan agama, kesihatan jasmani, pertambahan dalam ilmu, keberkatan pada rezeki, taubat sebelum mati, mendapat rahmat ketika mati dan memperolehi keampunan setelah mati."},
+ {t:"Ringankan sakaratul maut",ms:"m/s 54",
+  ar:"اَللّٰهُمَّ هَوِّنْ عَلَيْنَا فِيْ سَكَرَاتِ الْمَوْتِ، وَالنَّجَاةَ مِنَ النَّارِ، وَالْعَفْوَ عِنْدَ الْحِسَابِ",
+  rumi:"Allāhumma hawwin ‘alaynā fī sakarātil-mawt, wan-najāta minan-nār, wal-‘afwa ‘indal-ḥisāb.",
+  mk:"Ya Allah, mudahkanlah kami ketika gelombang sakaratul maut, dan lepaskanlah dari api neraka dan mendapat kemaafan ketika dihisab."},
+ {t:"Teguhkan hati",ms:"m/s 55",
+  ar:"رَبَّنَا لَا تُزِغْ قُلُوْبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً، إِنَّكَ أَنْتَ الْوَهَّابُ",
+  rumi:"Rabbanā lā tuzigh qulūbanā ba‘da idh hadaytanā wa hab lanā mil ladunka raḥmah, innaka antal-wahhāb.",
+  mk:"Ya Tuhan kami, janganlah goncangkan hati kami setelah mendapat petunjuk, berilah kami rahmat, sesungguhnya Engkau Maha Pemberi."},
+ {t:"Doa sapu jagat",ms:"m/s 55",
+  ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+  rumi:"Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adhāban-nār.",
+  mk:"Ya Tuhan kami, berilah kami kebajikan di dunia dan kebajikan di akhirat dan peliharalah kami daripada seksa api neraka."},
+ {t:"Penutup: selawat dan hamdalah",ms:"m/s 55",
+  ar:"وَصَلَّى اللّٰهُ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ وَسَلَّمَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+  rumi:"Wa ṣallallāhu ‘alā sayyidinā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī wa sallam, wal-ḥamdu lillāhi rabbil-‘ālamīn.",
+  mk:"Allah Taala memberikan rahmat-Nya ke atas junjungan kita Nabi Muhammad s.a.w. dan mensejahterakannya, begitu juga ke atas sahabat-sahabatnya. Dan segala puji itu bagi Allah Taala sekalian alam."}
+]},
+{id:"doa-4",tajuk:"Doa 4",sub:"Pujian dengan nama-nama Allah · m/s 55–59",parts:[
+ {t:"Pujian dengan nama-nama Allah",ms:"m/s 55–56",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"اَللّٰهُمَّ لَكَ الْحَمْدُ يَا عَفُوُّ يَا كَرِيْمُ، اَللّٰهُمَّ لَكَ الْحَمْدُ يَا لَطِيْفُ يَا كَافِيْ يَا حَفِيْظُ يَا شَافِيْ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، اَللّٰهُمَّ لَكَ الْحَمْدُ يَا أَرْحَمَ الرَّاحِمِيْنَ، إِنَّكَ رَءُوْفٌ رَحِيْمٌ. اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ أَجْمَعِيْنَ",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Allāhumma lakal-ḥamdu yā ‘afuwwu yā karīm, Allāhumma lakal-ḥamdu yā laṭīfu yā kāfī yā ḥafīẓu yā shāfī yā dhal-jalāli wal-ikrām, Allāhumma lakal-ḥamdu yā arḥamar-rāḥimīn, innaka ra’ūfur raḥīm. Allāhumma ṣalli ‘alā sayyidinā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī ajma‘īn.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani. Ya Allah, bagi Engkau sahaja segala pujian, wahai yang Maha Pengampun dan Pemurah; ya Allah, bagi Engkau sahaja segala pujian, wahai yang Lemah Lembut, wahai yang mencukupkan keperluan, wahai Penjaga, wahai Penyembuh, wahai yang mempunyai ketinggian dan kemuliaan. Ya Allah, bagi Engkau sahaja sebarang kepujian, wahai yang Maha Pemurah, sesungguhnya Engkau Penyayang dan Pengasih. Ya Allah, selawatkan kepada junjungan kami Nabi Muhammad, keluarganya dan sekalian para sahabatnya."},
+ {t:"Redha, syurga dan tawakal",ms:"m/s 56–57",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ رِضَاكَ وَالْجَنَّةَ، وَنَعُوْذُ بِكَ مِنْ سَخَطِكَ وَالنَّارِ. اَللّٰهُمَّ أَنْتَ رَبُّنَا لَا إِلٰهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْنَا وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيْمِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ",
+  rumi:"Allāhumma innā nas’aluka riḍāka wal-jannah, wa na‘ūdhu bika min sakhaṭika wan-nār. Allāhumma anta rabbunā lā ilāha illā ant, ‘alayka tawakkalnā wa anta rabbul-‘arshil-‘aẓīm, wa lā ḥawla wa lā quwwata illā billāhil-‘aliyyil-‘aẓīm.",
+  mk:"Ya Allah, sesungguhnya kami memohon kehadrat-Mu supaya mendapat keredhaan dan syurga dari-Mu, dan kami pohon supaya Engkau jauhkan diri kami dari kemurkaan-Mu dan daripada api neraka. Ya Allah, Engkau Tuhan kami, tidak ada tuhan selain dari Engkau; kepada Engkau sahajalah kami bertawakal dan Engkaulah Tuhan yang menguasai arasy yang Maha Besar. Tidak ada daya dan kuasa kecuali dengan kekuasaan Allah yang Maha Tinggi dan Maha Besar."},
+ {t:"Keampunan, rahmat dan syurga",ms:"m/s 57",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ. اَللّٰهُمَّ إِنَّا نَسْأَلُكَ مِنْ مُوْجِبَاتِ رَحْمَتِكَ وَعَزَائِمِ مَغْفِرَتِكَ، وَالْغَنِيْمَةَ مِنْ كُلِّ بِرٍّ، وَالسَّلَامَةَ مِنْ كُلِّ إِثْمٍ، وَالْفَوْزَ بِالْجَنَّةِ، وَالنَّجَاةَ مِنَ النَّارِ",
+  rumi:"Allāhumma innā nas’alukal-‘afwa wal-‘āfiyata fid-dunyā wal-ākhirah. Allāhumma innā nas’aluka min mūjibāti raḥmatika wa ‘azā’imi maghfiratik, wal-ghanīmata min kulli birr, was-salāmata min kulli ithm, wal-fawza bil-jannah, wan-najāta minan-nār.",
+  mk:"Ya Allah, sesungguhnya kami pohon dari Engkau keampunan dan kesejahteraan di dunia dan di akhirat. Ya Allah, sesungguhnya kami memohon dari Engkau pencapaian rahmat Engkau dan keampunan Engkau yang sesungguh-sungguhnya, kelimpahan kebaikan, selamat dari segala dosa, berjaya mendapat syurga dan selamat daripada neraka."},
+ {t:"Tutup aib, hidupkan hati dengan takwa",ms:"m/s 57–58",
+  ar:"اَللّٰهُمَّ لَا تَدَعْ لَنَا ذَنْبًا إِلَّا غَفَرْتَهُ، وَلَا عَيْبًا إِلَّا سَتَرْتَهُ، وَلَا هَمًّا إِلَّا فَرَّجْتَهُ. اَللّٰهُمَّ أَحْيِ قُلُوْبَنَا بِالْإِيْمَانِ وَالتَّقْوٰى، وَاجْعَلِ التَّقْوٰى زَادَنَا، فَإِنَّ خَيْرَ الزَّادِ التَّقْوٰى",
+  rumi:"Allāhumma lā tada‘ lanā dhanban illā ghafartah, wa lā ‘ayban illā satartah, wa lā hamman illā farrajtah. Allāhumma aḥyi qulūbanā bil-īmāni wat-taqwā, waj‘alit-taqwā zādanā, fa inna khayraz-zādit-taqwā.",
+  mk:"Ya Allah, jangan biarkan dosa-dosa pada kami kecuali Engkau ampunkan, tidak ada keaiban pada kami melainkan Engkau sembunyikan, tidak ada kekusutan (keserabutan) melainkan Engkau padamkan. Ya Allah, hidupkan hati kami dengan keimanan dan ketakwaan, jadikan takwa bekal kami, kerana sebaik-baik persediaan ialah takwa."},
+ {t:"Berlindung daripada syirik dan hasad",ms:"m/s 58",
+  ar:"اَللّٰهُمَّ إِنَّا نَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالشِّرْكِ وَالنِّفَاقِ وَالرِّيَاءِ، وَنَعُوْذُ بِكَ مِنْ شُرُوْرِ أَنْفُسِنَا، وَمِنْ شَرِّ كُلِّ ذِيْ شَرٍّ، وَمِنْ شَرِّ كُلِّ حَاسِدٍ إِذَا حَسَدَ",
+  rumi:"Allāhumma innā na‘ūdhu bika minal-kufri wash-shirki wan-nifāqi war-riyā’, wa na‘ūdhu bika min shurūri anfusinā, wa min sharri kulli dhī sharr, wa min sharri kulli ḥāsidin idhā ḥasad.",
+  mk:"Ya Allah, sesungguhnya kami pohon kepada Engkau supaya jauhkan kami dari kekufuran, syirik, nifak dan riak, dan kami minta jauhkan kami dari keburukan diri kami dan dari sebarang keburukan dan dari keburukan penghasad dengki."},
+ {t:"Keampunan ibu bapa dan umat",ms:"m/s 58",
+  ar:"اَللّٰهُمَّ اغْفِرْ لَنَا وَلِوَالِدِيْنَا وَلِجَمِيْعِ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ، الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ",
+  rumi:"Allāhummaghfir lanā wa liwālidīnā wa lijamī‘il-muslimīna wal-muslimāti wal-mu’minīna wal-mu’mināt, al-aḥyā’i minhum wal-amwāt.",
+  mk:"Ya Allah, ampunkan kami dan dua ibu bapa kami dan semua para muslimin dan muslimat serta mukminin dan mukminat, sama ada yang masih hidup mahupun yang sudah mati."},
+ {t:"Sapu jagat dan penutup",ms:"m/s 58–59",
+  ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ. وَصَلِّ وَسَلِّمْ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَعَلٰى اٰلِهٖ وَصَحْبِهٖ أَجْمَعِيْنَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+  rumi:"Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adhāban-nār. Wa ṣalli wa sallim ‘alā sayyidinā Muḥammadin wa ‘alā ālihī wa ṣaḥbihī ajma‘īn, wal-ḥamdu lillāhi rabbil-‘ālamīn.",
+  mk:"Ya Allah, Tuhan kami, berikanlah kepada kami kebaikan di dunia dan di akhirat dan selamatkan kami daripada azab api neraka; selawat dan salam kepada junjungan kami Muhammad s.a.w., keluarganya dan sekalian sahabatnya; segala puji bagi Allah, Tuhan pentadbir seluruh alam."}
+]},
+{id:"doa-5",tajuk:"Doa 5",sub:"Mengikut jejak Nabi s.a.w. · m/s 59–62",parts:[
+ {t:"Pembukaan: pujian dan selawat",ms:"m/s 59",bas:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+  ar:"اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ، وَالصَّلَاةُ وَالسَّلَامُ عَلٰى سَيِّدِنَا مُحَمَّدٍ أَشْرَفِ الْمُرْسَلِيْنَ، وَعَلٰى اٰلِهٖ وَصَحْبِهٖ أَجْمَعِيْنَ",
+  rumi:"Bismillāhir-raḥmānir-raḥīm. Alḥamdu lillāhi rabbil-‘ālamīn, waṣ-ṣalātu was-salāmu ‘alā sayyidinā Muḥammadin ashrafil-mursalīn, wa ‘alā ālihī wa ṣaḥbihī ajma‘īn.",
+  mk:"Dengan nama Allah yang Maha Pemurah lagi Maha Mengasihani. Segala puji bagi Allah Tuhan pentadbir seluruh alam. Selawat dan salam atas junjungan kita Muhammad, rasul yang termulia, dan atas keluarganya dan sahabat-sahabatnya sekalian."},
+ {t:"Mengikut jejak Nabi s.a.w.",ms:"m/s 59",
+  ar:"اَللّٰهُمَّ ارْزُقْنَا مُتَابَعَةَ النَّبِيِّ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ أَوَّلًا وَآخِرًا، وَظَاهِرًا وَبَاطِنًا، وَقَوْلًا وَفِعْلًا، وَعِبَادَةً وَعَمَلًا صَالِحًا",
+  rumi:"Allāhummarzuqnā mutāba‘atan-nabiyyi ṣallallāhu ‘alayhi wa sallama awwalan wa ākhirā, wa ẓāhiran wa bāṭinā, wa qawlan wa fi‘lā, wa ‘ibādatan wa ‘amalan ṣāliḥā.",
+  mk:"Ya Allah ya Tuhan kami, kurniakanlah kepada kami keinginan sungguh-sungguh untuk mengikuti jejak langkah junjungan kami Nabi Muhammad s.a.w., permulaannya, penghabisannya, lahirnya, batinnya, perkataannya, perbuatannya, ibadahnya dan amal baktinya."},
+ {t:"Kemaafan dan afiat berkekalan",ms:"m/s 60",
+  ar:"اَللّٰهُمَّ إِنَّا نَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ وَالْمُعَافَاةَ الدَّائِمَةَ فِي الدِّيْنِ وَالدُّنْيَا وَالْآخِرَةِ",
+  rumi:"Allāhumma innā nas’alukal-‘afwa wal-‘āfiyata wal-mu‘āfātad-dā’imata fid-dīni wad-dunyā wal-ākhirah.",
+  mk:"Ya Allah, sesungguhnya kami memohon kepada-Mu akan keampunan dan kesihatan yang baik dan kemaafan yang berkekalan dalam agama, dunia dan akhirat."},
+ {t:"Berlindung daripada kesusahan",ms:"m/s 60",
+  ar:"اَللّٰهُمَّ إِنَّا نَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَنَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَنَعُوْذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَنَعُوْذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ",
+  rumi:"Allāhumma innā na‘ūdhu bika minal-hammi wal-ḥazan, wa na‘ūdhu bika minal-‘ajzi wal-kasal, wa na‘ūdhu bika minal-jubni wal-bukhl, wa na‘ūdhu bika min ghalabatid-dayni wa qahrir-rijāl.",
+  mk:"Ya Allah ya Tuhan kami, sesungguhnya kami berlindung kepada-Mu daripada keluh kesah dan dukacita, kami berlindung kepada-Mu daripada lemah dan malas, kami berlindung kepada-Mu daripada penakut dan kedekut, kami berlindung kepada-Mu daripada tekanan hutang dan kekerasan orang."},
+ {t:"Dosa, hutang, sakit dan hajat",ms:"m/s 60–61",
+  ar:"اَللّٰهُمَّ لَا تَدَعْ لَنَا ذَنْبًا إِلَّا غَفَرْتَهُ، وَلَا هَمًّا إِلَّا فَرَّجْتَهُ، وَلَا دَيْنًا إِلَّا قَضَيْتَهُ، وَلَا مَرِيْضًا إِلَّا شَفَيْتَهُ، وَلَا جَاهِلًا إِلَّا عَلَّمْتَهُ، وَلَا مُحْتَاجًا إِلَّا كَفَيْتَهُ، وَلَا غَائِبًا إِلَّا رَدَدْتَهُ، وَلَا عَيْبًا إِلَّا سَتَرْتَهُ، وَلَا حَاجَةً مِنْ حَوَائِجِ الدُّنْيَا وَالْآخِرَةِ لَكَ فِيْهَا رِضًا وَلَنَا فِيْهَا صَلَاحٌ إِلَّا قَضَيْتَهَا وَيَسَّرْتَهَا، يَا رَبَّ الْعَالَمِيْنَ",
+  rumi:"Allāhumma lā tada‘ lanā dhanban illā ghafartah, wa lā hamman illā farrajtah, wa lā daynan illā qaḍaytah, wa lā marīḍan illā shafaytah, wa lā jāhilan illā ‘allamtah, wa lā muḥtājan illā kafaytah, wa lā ghā’iban illā radadtah, wa lā ‘ayban illā satartah, wa lā ḥājatan min ḥawā’ijid-dunyā wal-ākhirati laka fīhā riḍan wa lanā fīhā ṣalāḥun illā qaḍaytahā wa yassartahā, yā rabbal-‘ālamīn.",
+  mk:"Ya Allah ya Tuhan kami, janganlah Engkau biarkan bagi kami dosa melainkan Engkau ampunkannya, dan jangan biarkan kedukacitaan melainkan dilapangkan, dan jangan biarkan hutang melainkan ditunaikan, dan jangan biarkan penyakit melainkan disembuhkan, dan jangan biarkan kejahilan melainkan Engkau ajarkan, dan jangan biarkan yang berhajat melainkan dicukupkan, dan jangan biarkan orang hilang melainkan dikembalikan semula, dan jangan biarkan keaiban melainkan ditutupkan, dan tidak ada sebarang keperluan baik dunia mahupun akhirat yang Engkau redha kepadanya dan keelokan terhadap kami melainkan Engkau tunaikan dan Engkau senangkannya, wahai Tuhan sekalian alam."},
+ {t:"Pasangan dan zuriat",ms:"m/s 61",
+  ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِيْنَ إِمَامًا",
+  rumi:"Rabbanā hab lanā min azwājinā wa dhurriyyātinā qurrata a‘yun, waj‘alnā lil-muttaqīna imāmā.",
+  mk:"Wahai Tuhan kami, berilah kami beroleh isteri (pasangan kami) dan zuriat keturunan kami perkara-perkara yang menyukakan hati melihatnya dan jadikanlah kami imam (ikutan) bagi orang-orang yang mahu bertakwa."},
+ {t:"Rabbana zalamna (doa Nabi Adam a.s.)",ms:"m/s 61",
+  ar:"رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُوْنَنَّ مِنَ الْخَاسِرِيْنَ",
+  rumi:"Rabbanā ẓalamnā anfusanā wa il lam taghfir lanā wa tarḥamnā lanakūnanna minal-khāsirīn.",
+  mk:"Wahai Tuhan kami, kami telah menganiayai diri kami sendiri dan kalau Engkau tidak mengampunkan kami dan memberi rahmat kepada kami, nescaya jadilah kami dari orang-orang yang rugi."},
+ {t:"Doa sapu jagat",ms:"m/s 62",
+  ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+  rumi:"Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adhāban-nār.",
+  mk:"Wahai Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat dan peliharalah kami dari azab neraka."},
+ {t:"Penutup: selawat dan hamdalah",ms:"m/s 62",
+  ar:"وَصَلَّى اللّٰهُ وَسَلَّمَ عَلٰى سَيِّدِنَا مُحَمَّدٍ وَآلِهٖ وَصَحْبِهٖ أَجْمَعِيْنَ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+  rumi:"Wa ṣallallāhu wa sallama ‘alā sayyidinā Muḥammadin wa ālihī wa ṣaḥbihī ajma‘īn, wal-ḥamdu lillāhi rabbil-‘ālamīn.",
+  mk:"Selawat Allah dan salam-Nya kepada junjungan kita Nabi Muhammad s.a.w. dan ke atas keluarga dan sahabat handai kesemuanya. Segala puji untuk Allah Tuhan Pemerintah seluruh alam ini."}
+]},
+{id:"penutup",tajuk:"Doa Penutup",sub:"Penutup segala doa — dibaca selepas al-Fatihah · m/s 63–65",parts:[
+ {t:"Penutup 1 · Terimalah doa kami",ms:"m/s 63",
+  ar:"رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيْعُ الْعَلِيْمُ، وَتُبْ عَلَيْنَا يَا مَوْلَانَا إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيْمُ، وَلَا تُؤَاخِذْنَا بِالْعَظَائِمِ وَالْجَرَائِمِ يَا كَرِيْمُ. دَعْوَاهُمْ فِيْهَا سُبْحَانَكَ اللّٰهُمَّ وَتَحِيَّتُهُمْ فِيْهَا سَلَامٌ، وَآخِرُ دَعْوَانَا أَنِ الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+  rumi:"Rabbanā taqabbal minnā innaka antas-samī‘ul-‘alīm, wa tub ‘alaynā yā mawlānā innaka antat-tawwābur-raḥīm, wa lā tu’ākhidhnā bil-‘aẓā’imi wal-jarā’imi yā karīm. Da‘wāhum fīhā subḥānakallāhumma wa taḥiyyatuhum fīhā salām, wa ākhiru da‘wānā anil-ḥamdu lillāhi rabbil-‘ālamīn.",
+  mk:"Ya Allah wahai Tuhan kami, terimalah doa permohonan kami, sesungguhnya Engkau Maha Mendengar lagi Maha Mengetahui. Dan terimalah taubat kami ya Allah, sesungguhnya Engkau Maha Penerima taubat lagi Maha Mengasihani, dan selain daripada itu kami mohon janganlah kiranya wahai Tuhan kami menyeksa kami disebabkan dosa-dosa besar dan kecil yang ada pada kami, ya Allah Yang Maha Pemurah. Akhir kata, seruan bagi ahli-ahli syurga di dalam syurganya: Maha Suci Engkau ya Allah Tuhan kami. Dan akhir kata, tabik hormat bagi mereka itu ialah selamat sejahtera. Dan penutup kata-kata pujian kita ialah bahawa segala puji itu bagi Allah Tuhan pentadbir seluruh alam."},
+ {t:"Penutup 1 · Semoga Allah menerima",ms:"m/s 63",
+  ar:"تَقَبَّلَ اللّٰهُ مِنَّا وَمِنْكُمْ، تَقَبَّلْ يَا كَرِيْمُ",
+  rumi:"Taqabbalallāhu minnā wa minkum, taqabbal yā karīm.",
+  mk:"Semoga Allah menerima segala amalan kami dan juga daripada kamu sekalian; wahai Allah yang Maha Pemurah, terimalah."},
+ {t:"Penutup 2 · Berkat al-Fatihah",ms:"m/s 64",
+  ar:"اَللّٰهُمَّ بِحَقِّ الْفَاتِحَةِ، وَبِسِرِّ الْفَاتِحَةِ، وَبِنُوْرِ الْفَاتِحَةِ، أَسْأَلُكَ أَنْ تَرْزُقَنَا الصِّحَّةَ فِي الدِّيْنِ وَالدُّنْيَا وَالْآخِرَةِ",
+  rumi:"Allāhumma biḥaqqil-fātiḥah, wa bisirril-fātiḥah, wa binūril-fātiḥah, as’aluka an tarzuqanaṣ-ṣiḥḥata fid-dīni wad-dunyā wal-ākhirah.",
+  mk:"Wahai Tuhan kami, dengan berkat hakikat Fatihah, dan dengan berkat rahsia Fatihah, dan dengan cahaya Fatihah, aku pohonkan Dikau bahawa Engkau rezekikan kami dengan kesihatan pada agama, di dunia dan di akhirat."},
+ {t:"Penutup 2 · Yang menghilangkan dukacita",ms:"m/s 64",
+  ar:"يَا فَارِجَ الْهَمِّ، وَيَا كَاشِفَ الْغَمِّ، وَيَا مَنْ لِعَبْدِهٖ يَغْفِرُ وَيَرْحَمُ، وَيَا دَافِعَ الْبَلَاءِ وَالنِّقَمِ",
+  rumi:"Yā fārijal-hamm, wa yā kāshifal-ghamm, wa yā man li‘abdihī yaghfiru wa yarḥam, wa yā dāfi‘al-balā’i wan-niqam.",
+  mk:"Wahai Tuhanku yang menghilangkan dukacita dan yang menghilangkan kesusahan, wahai Tuhan yang mengampuni dan yang memberi rahmat bagi hamba-Nya, dan wahai Tuhan yang menolakkan bala dan kemurkaan."},
+ {t:"Penutup 2 · Tolaklah bala",ms:"m/s 64",nota:"Sebut “Yā Allāh” 3 kali",
+  ar:"اِدْفَعْ عَنَّا يَا اللّٰهُ، يَا اللّٰهُ، يَا اللّٰهُ، كُلَّ بَلَاءٍ وَوَبَاءٍ وَهَمٍّ وَغَمٍّ وَضِيْقٍ وَشِدَّةٍ وَنِقْمَةٍ وَفِتْنَةٍ",
+  rumi:"Idfa‘ ‘annā yā Allāh, yā Allāh, yā Allāh, kulla balā’in wa wabā’in wa hammin wa ghammin wa ḍīqin wa shiddatin wa niqmatin wa fitnah.",
+  mk:"Tolakkanlah daripada kami wahai Allah tiap-tiap bala, wabak, dukacita, kesusahan, kesempitan, keberatan, kemurkaan dan percubaan (fitnah)."},
+ {t:"Penutup 2 · Akhir kata ahli syurga",ms:"m/s 65",
+  ar:"دَعْوَاهُمْ فِيْهَا سُبْحَانَكَ اللّٰهُمَّ وَتَحِيَّتُهُمْ فِيْهَا سَلَامٌ، وَآخِرُ دَعْوَانَا أَنِ الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ",
+  rumi:"Da‘wāhum fīhā subḥānakallāhumma wa taḥiyyatuhum fīhā salām, wa ākhiru da‘wānā anil-ḥamdu lillāhi rabbil-‘ālamīn.",
+  mk:"Akhir kata-kata doa bagi ahli-ahli syurga di dalam syurga: “Maha Suci Engkau ya Allah Tuhan kami”. Dan akhir kata-kata tabik hormat bagi mereka ialah “selamat sejahtera”. Dan penutup kata pujian-pujian kami ialah bahawa “segala puji itu bagi Allah Tuhan pentadbir seluruh alam”."}
+]}
+];
+/* ===== BAHAGIAN — tambah bahagian baharu di sini ===== */
+const SECTIONS=[
+ {id:"taqwim",tajuk:"Amalan Sunat Mengikut Taqwim Islam",ic:"تَقْوِيْم",sub:"Sepanjang tahun dan 12 bulan Hijrah",kind:"taqwim",groups:[],bulan:TQ},
+ {id:"solat",tajuk:"Panduan Solat Harian & Khusus",ic:"صَلَاة",sub:"Bilangan rakaat dan surah lazim dibaca",kind:"jadual",groups:[],jadual:SOLAT},
+ {id:"wirid",tajuk:"Wirid Selepas Solat",ic:"ذِكْر",sub:"37 bacaan · zikir, ayat dan surah",groups:WIRID},
+ {id:"doa",tajuk:"Doa Selepas Solat",ic:"دُعَاء",sub:"Doa 1–5 dan Doa Penutup",groups:DOA},
+ {id:"umum",tajuk:"Doa Umum",ic:"دُعَاء",sub:"Jalan buntu, ingatan, faham dan cerdas akal",groups:UMUM},
+ {id:"islam",tajuk:"Gambaran Islam Secara Ringkas",ic:"إِسْلَام",sub:"Aqidah, Syariah dan Akhlak dalam satu carta",kind:"pokok",groups:[]},
+ {id:"khusyuk",tajuk:"Cara-cara Mengkhusyukkan Solat",ic:"خُشُوْع",sub:"19 panduan · persediaan, hati dan gerak",kind:"senarai",groups:[]}
+];
+/* ===================================================== */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ALL=[],GROUPS=[];
+SECTIONS.forEach(s=>{s.groups.forEach(g=>{g.sec=s;GROUPS.push(g);g.parts.forEach((p,i)=>{p.id=g.id+"-"+(i+1);p.n=p.no||i+1;p.g=g;ALL.push(p)})});
+ (s.bulan||[]).forEach(m=>{const g={id:"bln-"+m.no,tajuk:"Bulan "+m.n,sec:s};(m.bac||[]).forEach((p,i)=>{p.id="tq"+m.no+"-"+(i+1);p.n=i+1;p.g=g;p.ms=p.ms||m.ms;ALL.push(p)})})});
+const VIEWS=["utama","pilihan",...SECTIONS.map(s=>s.id),...GROUPS.map(g=>g.id)];
+let st={size:30,rumi:true,mk:true,font:"Amiri",fav:[]};
+try{const o=JSON.parse(localStorage.getItem("doaSet")||"{}");["size","rumi","mk","font","fav"].forEach(k=>{if(k in o)st[k]=o[k]})}catch(e){}
+if(!Array.isArray(st.fav))st.fav=[];
+st.fav=st.fav.filter(id=>ALL.some(p=>p.id===id));
+let view="utama";
+const counts={};
+const save=()=>{try{localStorage.setItem("doaSet",JSON.stringify(st))}catch(e){}};
+const STAR=on=>`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+const isFav=id=>st.fav.includes(id);
+const favBtn=(id,cls="")=>`<button class="fav ${cls}" data-fav="${id}" aria-pressed="${isFav(id)}" aria-label="Tanda sebagai pilihan">${STAR(isFav(id))}</button>`;
+const badge=g=>{const m=/(\d+)$/.exec(g.id);return `<div class="no">${g.id==="penutup"?"P":m?m[1]:"•"}</div>`};
+const kiraBtn=p=>{const c=counts[p.id]||0;return `<div class="kr"><button class="kira${c>=p.kira?' done':''}" data-kira="${p.id}" aria-label="Pembilang, tekan setiap kali bacaan"><b>${c}</b> / ${p.kira}</button><button class="rst" data-rst="${p.id}" aria-label="Set semula pembilang">↺</button></div>`};
+const card=(p,showG)=>`
+<article class="card" id="${p.id}">
+ <div class="head"><h3>${showG?`<small>${esc(p.g.sec.tajuk)} · ${esc(p.g.tajuk)}</small>`:''}<b>${p.n}</b>${esc(p.t)}</h3><div class="acts">${favBtn(p.id)}<button class="copy" data-copy="${p.id}">Salin</button></div></div>
+ ${p.nota?`<span class="nota">${esc(p.nota)}</span>`:''}
+ ${p.lbl?`<span class="lbl">${esc(p.lbl)}</span>`:''}
+ <p class="ar">${p.bas?`<span class="bas">${esc(p.bas)}</span>`:''}${esc(p.ar)}</p>
+ ${(p.alt||[]).map(a=>`<div class="alt">${a.l?`<span class="lbl">${esc(a.l)}</span>`:''}<p class="ar">${esc(a.ar)}</p></div>`).join('')}
+ ${p.kira?kiraBtn(p):''}
+ <p class="rumi">${esc(p.rumi)}</p>
+ <div class="mk"><b>MAKSUD · ${esc(p.ms)}</b><p>${esc(p.mk)}</p></div>
+</article>`;
+
+const vUtama=()=>`
+<div class="tiles">
+ ${SECTIONS.map(s=>`<button class="tile" data-go="${s.id}"><div class="ic">${esc(s.ic)}</div><span><b>${esc(s.tajuk)}</b><small>${esc(s.sub)}</small></span><i>›</i></button>`).join('')}
+ <button class="tile fv" data-go="pilihan"><div class="ic">${STAR(true)}</div><span><b>Pilihan saya</b><small>${st.fav.length?st.fav.length+" bacaan dipilih":"Tandakan bintang pada bacaan kegemaran"}</small></span><i>›</i></button>
+ <div class="tile soon"><div class="ic">+</div><span><b>Bahagian lain</b><small>Akan ditambah</small></span></div>
+</div>
+<p class="hint">Tip: tekan “Install app” atau “Add to Home screen” dalam menu pelayar untuk memasang aplikasi ini. Selepas dibuka sekali, ia boleh digunakan tanpa internet.</p>`;
+
+const vSection=s=>`
+<div class="dh"><div class="no">${s.id==="wirid"?"W":s.id==="umum"?"U":"D"}</div><div><h2>${esc(s.tajuk)}</h2><p>${esc(s.sub)}</p></div></div>
+<button class="go1" data-go="${s.groups[0].id}">Mula membaca dari awal ›</button>
+${s.groups.map(g=>`
+<section class="ix">
+ <button class="ixh" data-go="${g.id}">${badge(g)}<span><b>${esc(g.tajuk)}</b><small>${esc(g.sub)}</small></span><i>${g.parts.length} ›</i></button>
+ <details><summary>Senarai bacaan</summary><ol>${g.parts.map(p=>`<li><button class="jump" data-go="${g.id}" data-to="${p.id}"><b>${p.n}</b>${esc(p.t)}</button>${favBtn(p.id,"sm")}</li>`).join('')}</ol></details>
+</section>`).join('')}`;
+
+const vGroup=g=>{
+ const gs=g.sec.groups,i=gs.indexOf(g),pv=gs[i-1],nx=gs[i+1];
+ return `<div class="dh">${badge(g)}<div><h2>${esc(g.tajuk)}</h2><p>${esc(g.sub)}</p></div></div>
+ <div class="chips">${g.parts.map(p=>`<button data-to="${p.id}"><b>${p.n}</b>${esc(p.t)}</button>`).join('')}</div>
+ ${g.ket?`<div class="src"><h4>Keterangan</h4><p style="color:var(--ink)">${esc(g.ket)}</p></div>`:''}
+ ${g.parts.map(p=>card(p,false)).join('')}
+ ${g.penutup?`<p class="end">${esc(g.penutup)}</p>`:''}
+ ${g.sumber?`<div class="src"><h4>${esc(g.sumber.tajuk)}</h4><ol>${g.sumber.senarai.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p>${esc(g.sumber.akhir)}</p></div>`:''}
+ <div class="pn">${pv?`<button data-go="${pv.id}">‹ Sebelum</button>`:''}<button data-go="${g.sec.id}">Senarai</button>${nx?`<button class="pri" data-go="${nx.id}">Seterusnya ›</button>`:`<button class="pri" data-go="utama">Selesai ✓</button>`}</div>`;
+};
+
+
+let fil="semua";
+const FILS=[["semua","Semua"],["harian","Harian"],["khusus","Khusus"],["jumaat","Jumaat"],["fardu","Fardu sahaja"]];
+const vJadual=sec=>`
+<div class="dh"><div class="no">S</div><div><h2>${esc(sec.tajuk)}</h2><p>“Sembahyanglah kamu sebelum kamu disembahyangkan” · m/s 15–18</p></div></div>
+<div class="chips fl">${FILS.map(([k,l])=>`<button data-fil="${k}" aria-pressed="${fil===k}">${l}</button>`).join('')}</div>
+${sec.jadual.map(gr=>`<section class="jg" data-g="${gr.id}"><h3 class="jh">${esc(gr.tajuk)}</h3>
+${gr.items.map(it=>`<article class="sl${it.f?' fd':''}" data-f="${it.f?1:0}">
+ <div class="sr"><b class="sn">${it.no}</b><div class="st"><h4>${esc(it.n)}${it.f?`<span class="tf">${it.fk?'FARDU KIFAYAH':'FARDU'}</span>`:''}${it.tm?'<span class="ttm">TM</span>':''}</h4>${it.masa?`<p class="ms">${esc(it.masa)}</p>`:''}</div>
+ <div class="rk"><b>${esc(it.r)}</b><small>${/takbir/i.test(it.r)?'':'rakaat'}</small></div></div>
+ ${it.rn?`<p class="rn">${esc(it.rn)}</p>`:''}
+ ${it.s.length?`<div class="sv"><small>Surah lazim selepas al-Fatihah</small>${it.s.length===1||it.raw?`<ul>${it.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<ol>${it.s.map((x,i)=>`<li><i>Rakaat ${i+1}</i>${esc(x)}</li>`).join('')}</ol>`}</div>`:''}
+ ${it.nota?`<p class="sno">${esc(it.nota)}</p>`:''}
+</article>`).join('')}</section>`).join('')}
+<p class="leg"><b>TM</b> — Tidak muakkad (kurang dikuatkan) · <b>Bebas</b> — boleh baca mana-mana surah</p>
+<div class="pn"><button data-go="utama">Utama</button><button class="pri" data-go="wirid">Ke Wirid ›</button></div>`;
+const applyFil=()=>{
+ document.querySelectorAll("[data-fil]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fil===fil));
+ document.querySelectorAll(".jg").forEach(g=>{
+  const show=fil==="semua"||fil==="fardu"||g.dataset.g===fil;g.hidden=!show;
+  g.querySelectorAll(".sl").forEach(c=>c.hidden=fil==="fardu"&&c.dataset.f!=="1");
+  if(show&&fil==="fardu")g.hidden=!g.querySelector('.sl:not([hidden])');
+ });
+};
+
+const hijri=()=>{try{const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});
+ if(!/islamic/.test(f.resolvedOptions().calendar))return null;const o={};f.formatToParts(new Date()).forEach(x=>{if(x.type!=="literal")o[x.type]=parseInt(x.value,10)});
+ return o.month&&o.day?{d:o.day,m:o.month,y:o.year}:null}catch(e){return null}};
+const vTaqwim=sec=>{const h=hijri(),B=sec.bulan;const cur=h&&B.find(m=>m.no===h.m);
+ return `<div class="dh"><div class="no">T</div><div><h2>${esc(sec.tajuk)}</h2><p>m/s 3–11 · tekan bulan untuk melihat amalannya</p></div></div>
+ ${cur?`<button class="hj" data-to="bln-${cur.no}"><small>Hari ini (anggaran)</small><b>${h.d} ${esc(cur.n)} ${h.y||""} H</b><span>Lihat amalan bulan ini ›</span></button>`:''}
+ <div class="mg">${B.map(m=>`<button class="mt${cur&&cur.no===m.no?' now':''}${m.kosong?' ks':''}" data-to="bln-${m.no}"><small>${m.no}</small><span class="ma">${esc(m.ar)}</span><b>${esc(m.n)}</b></button>`).join('')}</div>
+ <section class="tq" id="umum"><div class="tqh"><span class="ma">١</span><div><small>Bahagian 1</small><h3>Untuk sepanjang tahun</h3><p>m/s 3–4</p></div></div>
+ <ol class="ab">${TQ_UMUM.map((x,i)=>`<li><b>(${"abcdefghijkl"[i]})</b><span>${esc(x)}</span></li>`).join('')}</ol></section>
+ <h3 class="jh">2. Khusus mengikut bulan (tambahan kepada yang di atas)</h3>
+ ${B.map(m=>`<section class="tq${m.kosong?' ks':''}${cur&&cur.no===m.no?' now':''}" id="bln-${m.no}">
+  <div class="tqh"><span class="ma">${esc(m.ar)}</span><div><small>Bulan ${m.no}${cur&&cur.no===m.no?' · bulan ini':''}</small><h3>${esc(m.n)}</h3>${m.alias?`<p>${esc(m.alias)}</p>`:`<p>${esc(m.ms)}</p>`}</div></div>
+  ${m.kosong?`<p class="ksn">Tidak ada amalan yang khusus melainkan perkara-perkara 1 (a)–(l). <button data-to="umum">Lihat senarai ›</button></p>`:
+  `<ul class="am">${m.items.map(it=>`<li>${it.d?`<b>${esc(it.d)}</b>`:''}<span>${esc(it.t)}</span></li>`).join('')}</ul>`}
+  ${m.nota?`<p class="tnote">${esc(m.nota)}</p>`:''}
+  ${(m.bac||[]).map(p=>card(p,false)).join('')}
+ </section>`).join('')}
+ <div class="pn"><button data-go="utama">Utama</button><button class="pri" data-go="solat">Ke Panduan Solat ›</button></div>`};
+
+let kf="semua";
+const KC={p:["Persediaan sebelum solat","pr"],h:["Hati dan fikiran","ht"],s:["Gerak dan pandangan","gk"]};
+const vKhusyuk=sec=>`
+<div class="dh"><div class="no">K</div><div><h2>${esc(sec.tajuk)}</h2><p>19 panduan · m/s 69–70</p></div></div>
+<div class="chips fl">${[["semua","Semua"],["p","Persediaan"],["h","Hati"],["s","Gerak"]].map(([k,l])=>`<button data-kf="${k}" aria-pressed="${kf===k}">${l}</button>`).join('')}</div>
+<ol class="kh">${KHUSYUK.map(([n,c,t])=>`<li data-c="${c}"><b class="kn">${n}</b><div><span class="kt ${KC[c][1]}">${KC[c][0]}</span><p>${esc(t)}</p></div></li>`).join('')}</ol>
+<p class="leg">Label kategori ditambah untuk memudahkan rujukan; susunan nombor kekal seperti dalam buku.</p>
+<div class="pn"><button data-go="utama">Utama</button><button class="pri" data-go="solat">Ke Panduan Solat ›</button></div>`;
+const applyKf=()=>{document.querySelectorAll("[data-kf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kf===kf));
+ document.querySelectorAll(".kh li").forEach(l=>l.hidden=kf!=="semua"&&l.dataset.c!==kf)};
+
+const node=(x,d,k)=>{const kk=x.k||k,lab=`<b class="pn1">${esc(x.n||"")}</b><span><strong>${esc(x.t)}</strong>${x.e?`<small>${esc(x.e)}</small>`:''}</span>`;
+ return x.c?`<details class="tn d${d} ${kk||''}"${d<1?' open':''}><summary>${lab}<i class="cnt2">${x.c.length}</i></summary><div class="tc">${x.c.map(y=>node(y,d+1,kk)).join('')}</div></details>`:`<div class="tn lf d${d} ${kk||''}">${lab}</div>`};
+const vPokok=sec=>`
+<div class="dh"><div class="no">I</div><div><h2>${esc(sec.tajuk)}</h2><p>m/s 126 · tekan cabang untuk buka atau tutup</p></div></div>
+<div class="rt"><span class="ma">إِسْلَام</span><div><b>ISLAM</b><small>${esc(ISLAM.e)}</small></div></div>
+<div class="tri">${ISLAM.c.map(x=>`<button data-to="tr-${x.k}" class="${x.k}"><b>${x.n}</b>${esc(x.t)}</button>`).join('')}</div>
+<div class="tb"><button id="xa">Buka semua</button><button id="ca">Tutup semua</button></div>
+${ISLAM.c.map(x=>`<div id="tr-${x.k}">${node(x,0)}</div>`).join('')}
+<p class="leg">Istilah Inggeris dalam huruf kecil dikekalkan seperti dalam buku.</p>
+<div class="pn"><button data-go="utama">Utama</button><button class="pri" data-go="khusyuk">Ke Cara Khusyuk ›</button></div>`;
+const vPilihan=()=>{
+ const list=ALL.filter(p=>isFav(p.id));
+ if(!list.length)return `<div class="dh"><div><h2>Pilihan saya</h2><p>Senarai bacaan pilihan untuk dibaca berturutan.</p></div></div>
+ <div class="empty">${STAR(false)}<p>Belum ada bacaan dipilih.</p><p>Buka mana-mana wirid atau doa dan tekan ikon bintang. Bacaan itu akan terkumpul di sini mengikut susunan buku.</p><button data-go="utama">Ke muka depan</button></div>`;
+ return `<div class="dh"><div><h2>Pilihan saya</h2><p>${list.length} bacaan · wirid dahulu, kemudian doa</p></div></div>
+ ${list.map(p=>card(p,true)).join('')}
+ <div class="pn"><button data-go="utama">Utama</button><button data-clr="0">Kosongkan pilihan</button></div>`;
+};
+
+const render=()=>{
+ const g=GROUPS.find(x=>x.id===view),s=SECTIONS.find(x=>x.id===view);
+ document.body.classList.toggle("home",view==="utama");
+ $("list").innerHTML=view==="utama"?vUtama():view==="pilihan"?vPilihan():g?vGroup(g):s?(s.kind==="jadual"?vJadual(s):s.kind==="taqwim"?vTaqwim(s):s.kind==="senarai"?vKhusyuk(s):s.kind==="pokok"?vPokok(s):vSection(s)):vUtama();
+ $("cur").textContent=g?g.sec.tajuk.split(" ")[0]+" · "+g.tajuk:s?s.tajuk:view==="pilihan"?"Pilihan saya":"";
+ $("bFav").setAttribute("aria-current",view==="pilihan");
+ $("cnt").textContent=st.fav.length;
+ $("tg").style.visibility=(g||view==="pilihan")?"visible":"hidden";
+ if(s&&s.kind==="jadual")applyFil();
+ if(s&&s.kind==="senarai")applyKf();
+ document.title=(g?g.tajuk+" · ":s?s.tajuk+" · ":"")+"Amalan Selepas Solat";
+};
+const go=(v,to,push=true)=>{
+ view=VIEWS.includes(v)?v:"utama";render();
+ if(push){try{history.pushState(null,"","#"+view)}catch(e){try{history.replaceState(null,"","#"+view)}catch(e2){}}}
+ const el=to&&document.getElementById(to);
+ if(el)el.scrollIntoView({block:"start"});else window.scrollTo({top:0});
+};
+const fromHash=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:"utama"};
+addEventListener("popstate",()=>go(fromHash(),null,false));
+addEventListener("hashchange",()=>{const h=fromHash();if(h!==view)go(h,null,false)});
+const apply=()=>{
+ const r=document.documentElement.style;
+ r.setProperty("--ar",st.size+"px");r.setProperty("--arf",`'${st.font}'`);
+ document.body.classList.toggle("no-rumi",!st.rumi);
+ document.body.classList.toggle("no-mk",!st.mk);
+ $("tRumi").setAttribute("aria-pressed",st.rumi);
+ $("tMaksud").setAttribute("aria-pressed",st.mk);
+ $("font").value=st.font;save();
+};
+document.addEventListener("click",async e=>{
+ const t=e.target;
+ if(t.closest("#xa")){document.querySelectorAll("details.tn").forEach(d=>d.open=true);return}
+ if(t.closest("#ca")){document.querySelectorAll("details.tn").forEach(d=>d.open=false);return}
+ const kfb=t.closest("[data-kf]");
+ if(kfb){kf=kfb.dataset.kf;applyKf();return}
+ const fb=t.closest("[data-fil]");
+ if(fb){fil=fb.dataset.fil;applyFil();return}
+ const kb=t.closest("[data-kira]");
+ if(kb){const id=kb.dataset.kira,p=ALL.find(x=>x.id===id);counts[id]=(counts[id]||0)+1;kb.querySelector("b").textContent=counts[id];
+  if(counts[id]===p.kira){kb.classList.add("done");try{navigator.vibrate&&navigator.vibrate(60)}catch(err){}}return}
+ const rs=t.closest("[data-rst]");
+ if(rs){const id=rs.dataset.rst;counts[id]=0;const kb2=document.querySelector(`[data-kira="${id}"]`);if(kb2){kb2.querySelector("b").textContent=0;kb2.classList.remove("done")}return}
+ const f=t.closest("[data-fav]");
+ if(f){const id=f.dataset.fav;st.fav=isFav(id)?st.fav.filter(x=>x!==id):[...st.fav,id];save();
+  if(view==="pilihan"&&!isFav(id)){render();return}
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.setAttribute("aria-pressed",isFav(id));b.innerHTML=STAR(isFav(id))});
+  $("cnt").textContent=st.fav.length;return}
+ const c=t.closest("[data-copy]");
+ if(c){const p=ALL.find(x=>x.id===c.dataset.copy);
+  const txt=[p.bas,p.ar,...(p.alt||[]).map(a=>a.ar),"",p.rumi,"","Maksud: "+p.mk].filter(x=>x!==undefined).join("\n");
+  try{await navigator.clipboard.writeText(txt);c.textContent="Disalin ✓"}catch(err){c.textContent="Tak dapat salin"}
+  setTimeout(()=>c.textContent="Salin",1800);return}
+ const k=t.closest("[data-clr]");
+ if(k){if(k.dataset.clr==="0"){k.dataset.clr="1";k.textContent="Tekan lagi untuk kosongkan";setTimeout(()=>{if(k.isConnected){k.dataset.clr="0";k.textContent="Kosongkan pilihan"}},4000)}else{st.fav=[];save();render()}return}
+ const gv=t.closest("[data-go]");
+ if(gv){go(gv.dataset.go,gv.dataset.to);return}
+ const to=t.closest("[data-to]");
+ if(to){const el=document.getElementById(to.dataset.to);if(el)el.scrollIntoView({block:"start"})}
+});
+$("tg").onclick=()=>{const o=$("ctl").classList.toggle("open");$("tg").setAttribute("aria-expanded",o)};
+$("minus").onclick=()=>{st.size=Math.max(20,st.size-3);apply()};
+$("plus").onclick=()=>{st.size=Math.min(56,st.size+3);apply()};
+$("tRumi").onclick=()=>{st.rumi=!st.rumi;apply()};
+$("tMaksud").onclick=()=>{st.mk=!st.mk;apply()};
+$("font").onchange=e=>{st.font=e.target.value;apply()};
+view=fromHash();render();apply();
+}
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+</body>
+</html>

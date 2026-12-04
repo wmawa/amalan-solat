@@ -1,0 +1,32 @@
+AMALAN SELEPAS SOLAT — PANDUAN PASANG DI ANDROID
+Disediakan oleh Cikgu Wan_277@HuTeCS
+
+Kandungan folder:
+  index.html      - halaman aplikasi
+  manifest.json   - nama, ikon dan warna aplikasi
+  sw.js           - membolehkan aplikasi dibuka tanpa internet
+  icons/          - ikon aplikasi
+
+LANGKAH 1: Muat naik ke GitHub Pages (percuma)
+ 1. Daftar akaun di github.com (jika belum ada).
+ 2. Tekan "+" > "New repository". Nama: amalan-solat. Pilih "Public". Tekan "Create repository".
+ 3. Tekan "uploading an existing file". Seret SEMUA fail dan folder icons ke situ
+    (jangan masukkan folder luar; index.html mesti berada di paras paling atas).
+ 4. Tekan "Commit changes".
+ 5. Pergi ke "Settings" > "Pages". Di "Branch", pilih "main" dan "/ (root)". Tekan "Save".
+ 6. Tunggu 1-2 minit. Pautan anda: https://NAMA-GITHUB-ANDA.github.io/amalan-solat/
+
+LANGKAH 2: Pasang di Android
+ 1. Buka pautan tadi dengan Chrome.
+ 2. Tekan ⋮ > "Install app" (atau "Add to Home screen") > "Install".
+ 3. Buka aplikasi sekali ketika ada internet. Selepas itu ia boleh dibuka tanpa internet.
+
+LANGKAH 3 (pilihan): Jana fail APK / Google Play
+ 1. Pergi ke pwabuilder.com, masukkan pautan GitHub Pages anda, tekan "Start".
+ 2. Tekan "Package for stores" > "Android" > "Generate Package".
+ 3. Fail .apk boleh dikongsi terus untuk dipasang. Fail .aab untuk Google Play Console.
+
+KEMAS KINI KANDUNGAN
+ 1. Gantikan index.html di GitHub ("Add file" > "Upload files").
+ 2. Buka sw.js di GitHub, tekan ikon pensel, tukar "amalan-solat-v1" kepada "v2", "v3" dan seterusnya.
+ 3. Telefon akan menerima versi baharu apabila aplikasi dibuka dengan internet.
